@@ -1,0 +1,332 @@
+{
+  "seats": [
+    {
+      "id": "house-sofa",
+      "label": "Living room sofa",
+      "x": -0.15,
+      "y": 1.455,
+      "z": 6.9,
+      "yaw": 0,
+      "floor": 0.62,
+      "exitYaw": 0,
+      "kind": "seat"
+    },
+    {
+      "id": "house-chaise",
+      "label": "Living room chaise",
+      "x": -3.6,
+      "y": 1.385,
+      "z": 5.65,
+      "yaw": 0,
+      "floor": 0.62,
+      "exitYaw": 0,
+      "kind": "seat"
+    },
+    {
+      "id": "kitchen-stool-2.7",
+      "label": "Kitchen stool",
+      "x": 2.7,
+      "y": 1.285,
+      "z": 4.25,
+      "yaw": 3.141592653589793,
+      "floor": 0.62,
+      "exitYaw": 0,
+      "kind": "seat"
+    },
+    {
+      "id": "kitchen-stool-4.45",
+      "label": "Kitchen stool",
+      "x": 4.45,
+      "y": 1.285,
+      "z": 4.25,
+      "yaw": 3.141592653589793,
+      "floor": 0.62,
+      "exitYaw": 0,
+      "kind": "seat"
+    },
+    {
+      "id": "ocean-lounger--3.8",
+      "label": "Ocean lounger",
+      "x": -3.8,
+      "y": 1.09,
+      "z": -3.05,
+      "yaw": 0,
+      "floor": 0.62,
+      "exitYaw": 0,
+      "kind": "lounger"
+    },
+    {
+      "id": "ocean-lounger-3.8",
+      "label": "Ocean lounger",
+      "x": 3.8,
+      "y": 1.09,
+      "z": -3.05,
+      "yaw": 0,
+      "floor": 0.62,
+      "exitYaw": 0,
+      "kind": "lounger"
+    },
+    {
+      "id": "commons-bench-0",
+      "label": "Commons bench",
+      "x": 5.2,
+      "y": 0.675,
+      "z": 26,
+      "yaw": 1.5707963267948966,
+      "floor": 0,
+      "exitYaw": 1.5707963267948966,
+      "kind": "seat"
+    },
+    {
+      "id": "commons-bench-1",
+      "label": "Commons bench",
+      "x": 3.6769552621700474,
+      "y": 0.675,
+      "z": 29.676955262170047,
+      "yaw": 0.7853981633974483,
+      "floor": 0,
+      "exitYaw": 0.7853981633974483,
+      "kind": "seat"
+    },
+    {
+      "id": "commons-bench-2",
+      "label": "Commons bench",
+      "x": 3.1840816777831187e-16,
+      "y": 0.675,
+      "z": 31.2,
+      "yaw": 0,
+      "floor": 0,
+      "exitYaw": 0,
+      "kind": "seat"
+    },
+    {
+      "id": "commons-bench-3",
+      "label": "Commons bench",
+      "x": -3.676955262170047,
+      "y": 0.675,
+      "z": 29.676955262170047,
+      "yaw": -0.7853981633974483,
+      "floor": 0,
+      "exitYaw": -0.7853981633974483,
+      "kind": "seat"
+    },
+    {
+      "id": "commons-bench-4",
+      "label": "Commons bench",
+      "x": -5.2,
+      "y": 0.675,
+      "z": 26,
+      "yaw": -1.5707963267948966,
+      "floor": 0,
+      "exitYaw": -1.5707963267948966,
+      "kind": "seat"
+    },
+    {
+      "id": "commons-bench-5",
+      "label": "Commons bench",
+      "x": -3.676955262170048,
+      "y": 0.675,
+      "z": 22.323044737829953,
+      "yaw": -2.356194490192345,
+      "floor": 0,
+      "exitYaw": -2.356194490192345,
+      "kind": "seat"
+    },
+    {
+      "id": "commons-bench-6",
+      "label": "Commons bench",
+      "x": -9.552245033349355e-16,
+      "y": 0.675,
+      "z": 20.8,
+      "yaw": -3.141592653589793,
+      "floor": 0,
+      "exitYaw": -3.141592653589793,
+      "kind": "seat"
+    },
+    {
+      "id": "commons-bench-7",
+      "label": "Commons bench",
+      "x": 3.6769552621700465,
+      "y": 0.675,
+      "z": 22.323044737829953,
+      "yaw": -3.9269908169872414,
+      "floor": 0,
+      "exitYaw": -3.9269908169872414,
+      "kind": "seat"
+    },
+    {
+      "id": "waterfront-bench",
+      "label": "Waterfront bench",
+      "x": -30,
+      "y": 0.975,
+      "z": -21.4,
+      "yaw": 3.141592653589793,
+      "floor": 0.42,
+      "exitYaw": 3.141592653589793,
+      "kind": "seat"
+    }
+  ],
+  "objects": [
+    {
+      "id": "house-garden-door",
+      "label": "Garden door",
+      "kind": "door",
+      "point": [
+        0.5900000000000001,
+        1.7400000000000002,
+        9.92
+      ],
+      "sweep": [
+        -1.03,
+        1.03,
+        9.72,
+        11.84
+      ],
+      "duration": 1.15
+    },
+    {
+      "id": "house-reading-lamp",
+      "label": "Reading lamp",
+      "kind": "lamp",
+      "point": [
+        -5.005,
+        1.6,
+        4.1
+      ],
+      "duration": 0.35
+    },
+    {
+      "id": "house-kitchen-drawer",
+      "label": "Kitchen drawer",
+      "kind": "drawer",
+      "point": [
+        3.5,
+        1.54,
+        8.02
+      ],
+      "sweep": [
+        2.55,
+        4.45,
+        7.34,
+        8.38
+      ],
+      "duration": 0.85
+    },
+    {
+      "id": "house-coffee-cup",
+      "label": "Living room cup",
+      "kind": "cup",
+      "point": [
+        -1.5110000000000001,
+        1.2550000000000001,
+        3.91
+      ],
+      "duration": 0.8
+    },
+    {
+      "id": "deck-tea-cup",
+      "label": "Ocean deck cup",
+      "kind": "cup",
+      "point": [
+        2.689,
+        1.1500000000000001,
+        -2.7
+      ],
+      "duration": 0.8
+    }
+  ],
+  "coasters": [
+    {
+      "id": "house-coffee-cup-coaster",
+      "position": [
+        -1.6,
+        1.159,
+        3.91
+      ],
+      "occupant": "house-coffee-cup"
+    },
+    {
+      "id": "deck-tea-cup-coaster",
+      "position": [
+        2.6,
+        1.054,
+        -2.7
+      ],
+      "occupant": "deck-tea-cup"
+    }
+  ],
+  "collisions": [
+    [
+      -5.3,
+      -4.8,
+      3.85,
+      4.35
+    ],
+    [
+      -7.699999999999999,
+      -6.5,
+      -3,
+      9
+    ],
+    [
+      6.5,
+      7.699999999999999,
+      -3,
+      9
+    ],
+    [
+      4.75,
+      5.65,
+      24.95,
+      27.05
+    ],
+    [
+      2.616295090390226,
+      4.737615433949869,
+      28.616295090390224,
+      30.73761543394987
+    ],
+    [
+      -1.0499999999999998,
+      1.0500000000000003,
+      30.75,
+      31.65
+    ],
+    [
+      -4.737615433949868,
+      -2.6162950903902256,
+      28.616295090390224,
+      30.73761543394987
+    ],
+    [
+      -5.65,
+      -4.75,
+      24.95,
+      27.05
+    ],
+    [
+      -4.73761543394987,
+      -2.6162950903902265,
+      21.26238456605013,
+      23.383704909609776
+    ],
+    [
+      -1.050000000000001,
+      1.0499999999999992,
+      20.35,
+      21.25
+    ],
+    [
+      2.616295090390225,
+      4.737615433949868,
+      21.26238456605013,
+      23.383704909609776
+    ],
+    [
+      -30.9,
+      -29.1,
+      -22,
+      -20.95
+    ]
+  ]
+}

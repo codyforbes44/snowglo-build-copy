@@ -1,0 +1,6 @@
+Resident base model: MPFB example by met4citizen, created with Blender and MakeHuman / MPFB.
+Source: https://github.com/met4citizen/TalkingHead/blob/main/avatars/mpfb.glb
+License: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+License declaration: https://github.com/met4citizen/TalkingHead#credits
+The model has been optimized for Snowglo; appearance, hair, garment, material, and animation controls have been added.
+Reference image: supplied by the site owner as an AI-created avatar reference.

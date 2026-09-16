@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {readFileSync,statSync} from 'node:fs';
+import {roomAmount,surfaceAt,soundPath,stepInterval} from '../lib/acoustic-model.js';
+import {createWorldAudio} from '../lib/world-audio.js';
+assert.equal(roomAmount({x:0,z:5}),1);assert.equal(roomAmount({x:10,z:5}),0);
+assert(roomAmount({x:0,z:1})>0&&roomAmount({x:0,z:1})<1);
+for(const [position,surface]of [[{x:-2,y:.62,z:4},'rug'],[{x:3,y:.62,z:4},'wood'],[{x:20,y:0,z:5},'sand'],[{x:-20,y:.5,z:-10},'wood']])assert.equal(surfaceAt(position),surface);
+const closed=soundPath({x:0,z:12},{x:0,z:8},false),open=soundPath({x:0,z:12},{x:0,z:8},true);
+assert(closed.occlusion>open.occlusion);assert(closed.cutoff<open.cutoff);assert.equal(soundPath({x:8,z:5},{x:4,z:5}).cutoff,1250);
+assert(stepInterval(4)<stepInterval(1));assert(stepInterval(100)>.3);
+const parameter=()=>({value:0,setTargetAtTime(v){this.value=v;},setValueAtTime(v){this.value=v;},exponentialRampToValueAtTime(v){this.value=v;}});
+const node=()=>({connect(n){return n;},disconnect(){this.disconnected=true;}});let context,created=0;const sources=[],gains=[],filters=[];
+class Audio{constructor(){context=this;created++;}state='running';sampleRate=8000;currentTime=0;destination={};listener=Object.fromEntries(['positionX','positionY','positionZ','forwardX','forwardY','forwardZ','upX','upY','upZ'].map(k=>[k,parameter()]));resume(){return Promise.resolve();}close(){this.closed=true;return Promise.resolve();}createGain(){const n={...node(),gain:parameter()};gains.push(n);return n;}createConvolver(){return node();}createBuffer(c,n){const arrays=Array.from({length:c},()=>new Float32Array(n));return {getChannelData:i=>arrays[i]};}createBiquadFilter(){const n={...node(),frequency:parameter(),Q:parameter()};filters.push(n);return n;}createPanner(){return {...node(),positionX:parameter(),positionY:parameter(),positionZ:parameter()};}createBufferSource(){const n={...node(),playbackRate:parameter(),start(){this.started=true;},stop(){this.stopped=true;this.onended?.();}};sources.push(n);return n;}}
+globalThis.AudioContext=Audio;globalThis.fetch=async()=>{throw Error('offline');};
+const a=createWorldAudio();assert.equal(created,0,'No automatic sound');await a.set(true,.4);assert.equal(sources.length,3,'Three bounded ambience sources even without the recording');
+const update=(x,moving=true)=>a.update(.1,{x,y:1.5,z:5},{x:0,y:0,z:-1},moving,false,{x,y:.62,z:5});
+for(let i=0;i<20;i++)update(3,false);assert.equal(sources.length,3,'No standing footsteps');
+for(let i=0;i<12;i++)update(3+i*.08);assert(sources.length>3);assert.equal(filters.at(-1).frequency.value,1050,'Actual floor position selects wood regardless of camera height');
+const count=sources.length;update(30);assert.equal(sources.length,count,'Teleport does not make a footstep');
+a.pause(true);assert.equal(gains[0].gain.value,0);a.step({x:0,y:0,z:0},'sand');assert.equal(sources.length,count);
+a.pause(false);await a.set(false);a.step({x:0,y:0,z:0},'sand');assert.equal(sources.length,count);
+await a.set(true);for(let i=0;i<40;i++)a.step({x:0,y:0,z:0},'sand');assert.equal(sources.length,15,'Maximum twelve concurrent footstep voices');
+a.dispose();assert(context.closed);assert(sources.every(n=>n.stopped));assert.equal(await a.set(true),false);
+const bytes=readFileSync(new URL('../public/furniture/modern_coffee_table_01_1k.glb',import.meta.url));assert.equal(bytes.readUInt32LE(0),0x46546c67);assert.equal(bytes.readUInt32LE(8),bytes.length);const gltf=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());let triangles=0;for(const mesh of gltf.meshes)for(const p of mesh.primitives)triangles+=gltf.accessors[p.indices].count/3;assert.equal(triangles,4504);assert(bytes.length<1500000);assert(statSync(new URL('../public/audio/surf-loop.ogg',import.meta.url)).size<500000);assert(gltf.images.every(i=>i.bufferView!==undefined),'Furniture images are bundled, with no runtime third-party request');
+console.log('Passed room/door acoustics, floor materials, cadence, no autoplay, offline audio fallback, no standing/teleport sounds, pause/mute, bounded voices, disposal, and authored asset budget. Audio hardware and GPU rendering were not exercised.');

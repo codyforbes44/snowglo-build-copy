@@ -1,0 +1,25 @@
+Poly Haven CC0 assets. License: https://polyhaven.com/license
+
+Modern Coffee Table 01 — Amin
+https://polyhaven.com/a/modern_coffee_table_01
+4,504 triangles; 3,995 vertices. Native dimensions X=0.600m, Y=0.390m, Z=1.202m. Long axis is Z; glTF Y-up.
+Source: https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modern_coffee_table_01/modern_coffee_table_01_1k.gltf
+Included GLB losslessly packages original authored mesh, material and images.
+
+Oak Veneer 01 — Jenelle van Heerden
+https://polyhaven.com/a/oak_veneer_01
+Real-world width 1.8m.
+
+Rough Linen — Rico Cilliers (processing), colormass (photography)
+https://polyhaven.com/a/rough_linen
+Real-world height 0.3m. Blue diffuse; neutral normal/roughness suitable for off-white upholstery with a neutral albedo.
+
+Texture download pattern (confirmed HTTP 200 for all included maps):
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/{asset}/{asset}_{diff|nor_gl|rough}_1k.jpg
+
+Sea: Waves — DenisChardonnet, BigSoundBank #266
+https://bigsoundbank.com/sea-waves-s0266.html
+CC0. Source page explicitly permits editing and redistribution in apps and games.
+Original downloaded audio: https://bigsoundbank.com/UPLOAD/mp3/0266.mp3
+58-second stereo sea recording.
+surf-loop.ogg is a 27-second stereo loop prepared from the source: 30-second excerpt, three-second linear end-to-start crossfade, trimmed to matching waveform phase; encoded Vorbis q4.

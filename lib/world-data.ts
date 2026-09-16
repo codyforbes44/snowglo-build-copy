@@ -1,0 +1,3 @@
+export type Creation={id:string;plot:number;name:string;creator:string;kind:'pavilion'|'garden'|'firepit';created_at:string};
+export const plots=[{x:-20,z:10,name:'Palm Grove'},{x:20,z:10,name:'East Cove'},{x:-20,z:26,name:'West Meadow'},{x:20,z:26,name:'Sunrise Fields'},{x:-20,z:42,name:'Canopy Corner'},{x:20,z:42,name:'Coastal Gardens'},{x:-10,z:57,name:'North Glade'},{x:10,z:57,name:'Horizon Grove'}];
+export const types={pavilion:{name:'Open pavilion',description:'A timber gathering space with room to linger.'},garden:{name:'Coastal garden',description:'A peaceful pocket of palms, flowers, and benches.'},firepit:{name:'Fire circle',description:'A circle of seats around a glowing hearth.'}};
