@@ -35,11 +35,6 @@ function loadLocalWorkerEnv() {
 
 loadLocalWorkerEnv();
 
-const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
-  "00000000-0000-4000-8000-000000000000";
-
-const { d1, r2 } = hostingConfig;
-
 const workerSecretKeys = [
   "SNOWGLO_OWNER_EMAIL",
   "SNOWGLO_TURN_KEY_ID",
