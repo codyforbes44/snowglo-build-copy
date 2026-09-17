@@ -21,8 +21,8 @@ export default function EnterVrHero({
   if(!ready||inVR) return null;
   return (
     <div className="enter-vr-hero hud">
-      <span className="eyebrow">TIDEHAVEN · VOID NIGHT</span>
-      <h2>Step into the island.</h2>
+      <span className="eyebrow">XSPACES · VOID NIGHT</span>
+      <h2>Step into the world.</h2>
       <p>Calm presence first. Talk to residents. Feel how we grew — then explore.</p>
       <Button className="vr-button" disabled={vrStarting} onClick={()=>vr?onEnter():onGuide()}>
         <Glasses/>

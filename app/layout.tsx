@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const siteUrl = "https://snowglo-build-copy.codyforbes.chatgpt.site";
-const title = "Snowglo Build Copy | A world to make your own";
+const title = "Xspaces | Agent worlds";
 const description =
-  "Step into Tidehaven, Snowglo’s coastal community world. Explore the beach house, customize your resident, and create new places on the island.";
+  "Step into Xspaces, a calm agent-world presence. Explore shared places, customize your resident, and create what comes next.";
 const socialImage = {
-  url: `${siteUrl}/social/snowglo-world-v1.jpg`,
+  url: `${siteUrl}/social/xspaces-og.jpg`,
   width: 1200,
   height: 630,
-  alt: "Snowglo — A world to make your own. A sunlit beach house, a resident on the deck, and a coastal island at sunset.",
+  alt: "Xspaces — agent worlds. Cyan and violet orbital marks around the Xspaces wordmark on a void field.",
 };
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Snowglo",
+    siteName: "Xspaces",
     title,
     description,
     url: siteUrl,

@@ -6,7 +6,7 @@ import {isSoleOwner, SOLE_OWNER_EMAIL} from '@/lib/admin-sole-owner';
 import AdminPanel from './panel';
 import '../../membership.css';
 export const dynamic='force-dynamic';
-export const metadata:Metadata={title:'Community admin | Snowglo',robots:{index:false,follow:false}};
+export const metadata:Metadata={title:'Community admin | Xspaces',robots:{index:false,follow:false}};
 export default async function AdminPage(){
  const user=await requireChatGPTUser('/admin');
  if(!isSoleOwner(user.email)){
