@@ -58,12 +58,14 @@
 .immersive-world.calm-visitor .world-nav .create-button,
 .immersive-world.calm-visitor .resident-nav,
 .immersive-world.calm-visitor .resident-callout,
+.immersive-world.calm-visitor .resident-world-controls,
 .immersive-world.calm-visitor .held-object,
 .immersive-world.calm-visitor .community-dock,
 .immersive-world.calm-visitor .mini-compass,
 .immersive-world.calm-visitor .interact-hint,
 .immersive-world.calm-visitor .world-perspective,
 .immersive-world.calm-visitor .comfort-shortcut,
+.immersive-world.calm-visitor .explore-hint,
 .immersive-world.calm-visitor .world-dock .vr-button {
   display: none !important;
 }
@@ -76,7 +78,7 @@
 .immersive-world .enter-vr-hero {
   position: absolute;
   left: 50%;
-  bottom: 118px;
+  bottom: max(96px, calc(env(safe-area-inset-bottom) + 84px));
   transform: translateX(-50%);
   z-index: 12;
   display: flex;
@@ -85,52 +87,90 @@
   gap: 10px;
   text-align: center;
   pointer-events: none;
+  max-width: min(360px, calc(100% - 32px));
 }
 .immersive-world.calm-visitor .enter-vr-hero {
-  bottom: 132px;
+  bottom: max(102px, calc(env(safe-area-inset-bottom) + 88px));
 }
 .immersive-world .enter-vr-hero > * { pointer-events: auto; }
-.immersive-world .enter-vr-hero .eyebrow { color: var(--sg-cyan); letter-spacing: 0.18em; }
-.immersive-world .enter-vr-hero h2 {
-  margin: 0;
-  font: 28px/1.15 Georgia, serif;
-  color: var(--sg-text);
-  text-shadow: 0 0 24px rgba(34,211,238,0.35);
+.immersive-world .enter-vr-hero .vr-button {
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(135deg, rgba(34,211,238,0.95), rgba(167,139,250,0.9)) !important;
+  color: #05060a !important;
+  border: 0 !important;
+  box-shadow: var(--sg-glow-cyan);
 }
-.immersive-world .enter-vr-hero p {
-  margin: 0;
-  max-width: 320px;
-  color: var(--sg-text-muted);
-  font-size: 14px;
+.immersive-world .enter-vr-hero .vr-button:focus-visible,
+.immersive-world button:focus-visible,
+.immersive-world a:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
 }
 
-/* Delight-pass: softer visitor chrome */
+/* Delight-pass: quieter visitor chrome, one region per message */
+.immersive-world.calm-visitor .world-header {
+  z-index: 20;
+  padding: 20px 28px;
+  align-items: flex-start;
+}
+.immersive-world.calm-visitor .brand > span {
+  font-size: 26px;
+}
+.immersive-world.calm-visitor .brand small,
 .immersive-world.calm-visitor .world-nav {
-  opacity: 0.82;
-  backdrop-filter: blur(22px);
+  display: none !important;
 }
-.immersive-world.calm-visitor .scene-location {
-  max-width: 340px;
+.immersive-world.calm-visitor .scene-location,
+.immersive-world.calm-visitor .scene-location-compact {
+  left: max(28px, env(safe-area-inset-left));
+  right: auto;
+  bottom: auto;
+  top: max(88px, env(safe-area-inset-top) + 72px);
+  max-width: min(280px, 32vw);
+  width: auto;
+  z-index: 8;
   background: transparent;
+  text-shadow: 0 2px 18px rgba(5,6,10,0.65);
 }
-.immersive-world.calm-visitor .scene-location h1 {
-  font-size: 36px;
+.immersive-world.calm-visitor .scene-location h1,
+.immersive-world.calm-visitor .scene-location-compact h1 {
+  font-size: 22px;
+  letter-spacing: -0.4px;
+  margin: 0 0 10px;
 }
-.immersive-world.calm-visitor .explore-hint {
-  opacity: 0.55;
+.immersive-world.calm-visitor .scene-location .location-actions {
+  margin-top: 0;
+}
+.immersive-world.calm-visitor .scene-location .location-actions:empty {
+  display: none;
+}
+.immersive-world.calm-visitor .world-dock {
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 14;
+}
+.immersive-world.has-approach .enter-vr-hero {
+  display: none;
+}
+.immersive-world.has-approach .scene-location {
+  display: none;
 }
 .immersive-world .snowglo-approach {
   position: absolute;
-  left: 42px;
-  bottom: 210px;
-  width: min(420px, calc(100% - 84px));
-  z-index: 11;
-  padding: 22px 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(118px, calc(env(safe-area-inset-bottom) + 104px));
+  width: min(380px, calc(100% - 48px));
+  z-index: 13;
+  padding: 20px 22px;
   border-radius: 18px;
   background: rgba(11, 13, 20, 0.86);
   border: 1px solid rgba(34, 211, 238, 0.34);
   box-shadow: var(--sg-glow-cyan);
   backdrop-filter: blur(18px);
+  text-align: center;
 }
 .immersive-world .snowglo-approach .eyebrow {
   color: var(--sg-cyan);
@@ -144,10 +184,14 @@
   text-shadow: 0 0 18px rgba(34, 211, 238, 0.28);
 }
 .immersive-world .snowglo-approach p {
-  margin: 0;
+  margin: 0 auto;
+  max-width: 28ch;
   color: #cbd5e1;
   font-size: 17px;
   line-height: 1.45;
+}
+.immersive-world .snowglo-approach .location-actions {
+  justify-content: center;
 }
 .immersive-world .snowglo-approach .location-actions button {
   height: 44px;
@@ -191,4 +235,23 @@
   font-size: 18px;
   color: #fff;
   margin-bottom: 4px;
+}
+
+@media (max-width: 760px) {
+  .immersive-world.calm-visitor .world-header {
+    padding: 16px;
+  }
+  .immersive-world.calm-visitor .scene-location,
+  .immersive-world.calm-visitor .scene-location-compact {
+    top: max(70px, env(safe-area-inset-top) + 58px);
+    max-width: min(200px, 46vw);
+    left: max(16px, env(safe-area-inset-left));
+  }
+  .immersive-world.calm-visitor .scene-location h1,
+  .immersive-world.calm-visitor .scene-location-compact h1 {
+    font-size: 18px;
+  }
+  .immersive-world.calm-visitor .enter-vr-hero {
+    bottom: max(90px, calc(env(safe-area-inset-bottom) + 76px));
+  }
 }
