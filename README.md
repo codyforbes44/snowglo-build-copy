@@ -40,6 +40,7 @@ Local tool usage metrics are disabled by default. Set `WRANGLER_SEND_METRICS=tru
 
 - edit site code under `app/`
 - `app/chatgpt-auth.ts` provides optional dispatch-owned ChatGPT sign-in helpers
+- `app/google-auth.ts` provides optional Google OAuth 2.0 / OIDC sign-in (app-owned `/auth/google` routes; see `docs/google-auth.md`)
 - `.openai/hosting.json` declares optional Sites D1 and R2 bindings
 - `vite.config.ts` simulates declared bindings for local development
 - `db/index.ts` reads the D1 binding from the Cloudflare Worker environment
@@ -97,6 +98,21 @@ Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the 
 SIWC establishes identity only; it does not prove workspace membership. Use the Sites hosting platform's access policy controls for workspace-wide restrictions, or enforce explicit server-side membership or allowlist checks.
 
 Use SIWC for account pages, user-specific dashboards, saved records, and write actions tied to the current ChatGPT user. Leave public content anonymous.
+
+## Optional Google Sign-In
+
+Google is an additional provider beside ChatGPT. It is not dispatch-owned. Full setup is in `docs/google-auth.md`.
+
+- App routes: `/auth/google` (start), `/auth/google/callback` (code + PKCE + ID token), `/auth/signout` (clears Google, then SIWC if present)
+- Durable user key: `google:{sub}` from the verified Google ID token; email and name are display-only
+- Secrets: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, optional `GOOGLE_SESSION_SECRET` — server-only, never hardcoded
+- Production redirect URI: `https://snowglo-build-copy.codyforbes.chatgpt.site/auth/google/callback`
+- Local redirect URI: `http://localhost:5173/auth/google/callback` (add the preview port if it differs)
+- Protected pages use `requireSiteUser()` from `app/site-auth.ts`, which offers both providers on `/signin` instead of sending every anonymous visitor through ChatGPT only
+- If both identities are present, ChatGPT SIWC wins
+
+Do not register Google's redirect as `/callback`. That path stays reserved for Sites SIWC.
+
 
 ## Local D1 migrations
 
