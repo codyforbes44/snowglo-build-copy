@@ -4,7 +4,6 @@ import {ShieldCheck,LogOut,UserRound,ArrowUpRight,RefreshCw} from 'lucide-react'
 import {Button} from '@/components/ui/button';
 import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {can,roleLabels,roleDescriptions,type Member} from '@/lib/access-policy';
-import SignInActions from './sign-in-actions';
 
 type AccountPayload={member:Member|null;provider?:'chatgpt'|'google'|null;error?:string};
 const providerLabels={chatgpt:'ChatGPT',google:'Google'} as const;
@@ -25,18 +24,27 @@ export function useAccount(){
 
 export default function AccountMenu({account,open,onOpenChange,reason}:{account:ReturnType<typeof useAccount>;open:boolean;onOpenChange:(v:boolean)=>void;reason:string}){
  const {member,provider,loading,error,refresh}=account;
+ if(!member){
+  return (
+   <Button asChild variant="ghost" className="world-account-button">
+    <a href="/signin?return_to=%2F" target="_top" aria-label="Sign in">
+     <UserRound/><span>Sign in</span>
+    </a>
+   </Button>
+  );
+ }
  return <>
-  <Button variant="ghost" className="world-account-button" onClick={()=>onOpenChange(true)} aria-label={member?'Your account':'Sign in'}>
-   <UserRound/><span>{member?'Account':'Sign in'}</span>
+  <Button variant="ghost" className="world-account-button" onClick={()=>onOpenChange(true)} aria-label="Your account">
+   <UserRound/><span>Account</span>
   </Button>
   <Dialog open={open} onOpenChange={onOpenChange}>
    <DialogContent className="account-dialog">
     <DialogHeader>
-     <span className="account-eyebrow">XSPACES MEMBERSHIP</span>
-     <DialogTitle>{member?'Your place in the world.':'Make yourself at home.'}</DialogTitle>
-     <DialogDescription>{member?'Your identity and community access.':'Sign in with ChatGPT or Google to join the community and save your resident across devices.'}</DialogDescription>
+     <span className="account-eyebrow">YOUR MEMBERSHIP</span>
+     <DialogTitle>Your place in the world.</DialogTitle>
+     <DialogDescription>Your identity and community access.</DialogDescription>
     </DialogHeader>
-    {loading?<p role="status">Loading your account…</p>:error?<div role="alert"><p>{error}</p><Button onClick={refresh}><RefreshCw/>Try again</Button></div>:member?<>
+    {loading?<p role="status">Loading your account…</p>:error?<div role="alert"><p>{error}</p><Button onClick={refresh}><RefreshCw/>Try again</Button></div>:<>
      <div className="account-identity">
       <strong>{member.name}</strong>
       <span>{member.email}</span>
@@ -47,19 +55,12 @@ export default function AccountMenu({account,open,onOpenChange,reason}:{account:
       </div>
      </div>
      {reason&&<p className="account-notice">{reason}</p>}
-     <p>{member.status==='pending'?'An admin will review your membership. You can explore the island while you wait.':member.status==='suspended'?'Your account activities are suspended. Contact a community admin for help.':roleDescriptions[member.role]}</p>
+     <p>{member.status==='pending'?'An admin will review your membership. You can explore while you wait.':member.status==='suspended'?'Your account activities are suspended. Contact a community admin for help.':roleDescriptions[member.role]}</p>
      <div className="account-actions">
       <Button asChild variant="outline"><a href="/account"><UserRound/>Account details<ArrowUpRight/></a></Button>
       {can(member,'admin')&&<Button asChild><a href="/admin"><ShieldCheck/>Manage community<ArrowUpRight/></a></Button>}
       <Button asChild variant="ghost"><a href="/auth/signout?return_to=%2F" target="_top"><LogOut/>Sign out</a></Button>
      </div>
-    </>:<>
-     <div className="account-benefits">
-      <p><strong>One account. Your resident.</strong><br/>Your appearance stays with your signed-in identity.</p>
-      <p><strong>A role that fits.</strong><br/>Residents save avatars. Builders create places. Admins manage membership.</p>
-     </div>
-     <SignInActions returnTo="/account"/>
-     <Button variant="ghost" onClick={()=>onOpenChange(false)}>Keep exploring as a visitor</Button>
     </>}
    </DialogContent>
   </Dialog>
