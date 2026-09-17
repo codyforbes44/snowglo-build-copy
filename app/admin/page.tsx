@@ -4,7 +4,7 @@ import {registerMember} from '@/lib/membership';
 import {can} from '@/lib/access-policy';
 import {isSoleOwner, SOLE_OWNER_EMAIL} from '@/lib/admin-sole-owner';
 import AdminPanel from './panel';
-import '../../membership.css';
+import '../membership.css';
 export const dynamic='force-dynamic';
 export const metadata:Metadata={title:'Community admin | Xspaces',robots:{index:false,follow:false}};
 export default async function AdminPage(){
