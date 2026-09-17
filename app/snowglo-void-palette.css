@@ -93,3 +93,39 @@
   color: var(--sg-text-muted);
   font-size: 14px;
 }
+
+/* Delight-pass: softer visitor chrome */
+.immersive-world.calm-visitor .world-nav {
+  opacity: 0.82;
+  backdrop-filter: blur(22px);
+}
+.immersive-world.calm-visitor .scene-location {
+  max-width: 380px;
+}
+.immersive-world.calm-visitor .explore-hint {
+  opacity: 0.7;
+}
+.immersive-world .snowglo-approach {
+  position: absolute;
+  left: 42px;
+  bottom: 210px;
+  width: min(360px, calc(100% - 84px));
+  z-index: 11;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(11, 13, 20, 0.78);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  box-shadow: var(--sg-glow-cyan);
+  backdrop-filter: blur(18px);
+}
+.immersive-world .snowglo-approach h2 {
+  margin: 8px 0 10px;
+  font: 28px/1.15 Georgia, serif;
+  color: var(--sg-text);
+}
+.immersive-world .snowglo-approach p {
+  margin: 0;
+  color: var(--sg-text-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
