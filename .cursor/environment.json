@@ -1,0 +1,10 @@
+{
+  "name": "SnowGlo — vinext + Cloudflare Workers",
+  "install": "npm run install:ci && bash .cursor/seed-local-d1.sh",
+  "terminals": [
+    {
+      "name": "dev",
+      "command": "npm run dev"
+    }
+  ]
+}
