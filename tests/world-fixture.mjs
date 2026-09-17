@@ -43,6 +43,7 @@ registerHooks({resolve(specifier,context,next){
  if(url==='test:environment')return {format:'module',shortCircuit:true,source:`import {buildEnvironment as build} from '${pathToFileURL(root+'lib/environment.js').href}';export function buildEnvironment(...args){const world=build(...args);globalThis.__interactionTest.world=world;return world;}`};
  if(url==='test:remote-resident')return {format:'module',shortCircuit:true,source:'export async function createResident(value){return globalThis.__interactionTest.createRemoteResident(value);}'};
  if(url==='test:resident')return {format:'module',shortCircuit:true,source:'export async function createResident(value){return globalThis.__interactionTest.createResident(value);}'};
+ if(url.endsWith('.json')&&!url.includes('/node_modules/'))return {format:'json',shortCircuit:true,source:readFileSync(fileURLToPath(url),'utf8')};
  if(url.endsWith('.ts')&&!url.includes('/node_modules/'))return {format:'module',shortCircuit:true,source:ts.transpileModule(readFileSync(fileURLToPath(url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText};
  return next(url,context);
 }});
