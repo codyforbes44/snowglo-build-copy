@@ -1,6 +1,6 @@
 # Community authentication and access
 
-Snowglo uses Sites' dispatch-owned **Sign in with ChatGPT**. The dispatcher validates sessions and forwards Site-scoped identity headers; application code does not accept a client-supplied user ID, email, or role in mutation bodies. Sign-in and sign-out use top-level navigation to the platform-owned paths. The public island remains public.
+Xspaces uses Sites' dispatch-owned **Sign in with ChatGPT**. The dispatcher validates sessions and forwards Site-scoped identity headers; application code does not accept a client-supplied user ID, email, or role in mutation bodies. Sign-in and sign-out use top-level navigation to the platform-owned paths. The public island remains public.
 
 The owner is bootstrapped only when the verified sign-in email matches the server-only `SNOWGLO_OWNER_EMAIL` setting. That value was configured from the existing Site's verified owner record, not from whoever signs in first. The first matching identity is permanently bound in `site_owner`; all subsequent ownership checks use the stable Site-scoped ID. No admin endpoint can transfer, suspend, or downgrade that owner. Owner transfers require a separately authorized maintenance workflow.
 

@@ -1,4 +1,4 @@
-# Snowglo shared beach house
+# Xspaces shared world
 
 Priority 4 adds one opt-in live room for up to eight approved residents. Anonymous visitors retain solo exploration. The People panel joins the room, starts with microphone off, and offers local mute, reciprocal block, silence-all, a 0–2 metre personal-space radius, explicit leave, and reconnect. The controller grip menu exposes People & voice, microphone, resident selection, mute, block, space, leave, wave, and host actions.
 
