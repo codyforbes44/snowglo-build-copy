@@ -58,7 +58,13 @@
 .immersive-world.calm-visitor .world-nav .create-button,
 .immersive-world.calm-visitor .resident-nav,
 .immersive-world.calm-visitor .resident-callout,
-.immersive-world.calm-visitor .held-object {
+.immersive-world.calm-visitor .held-object,
+.immersive-world.calm-visitor .community-dock,
+.immersive-world.calm-visitor .mini-compass,
+.immersive-world.calm-visitor .interact-hint,
+.immersive-world.calm-visitor .world-perspective,
+.immersive-world.calm-visitor .comfort-shortcut,
+.immersive-world.calm-visitor .world-dock .vr-button {
   display: none !important;
 }
 .immersive-world .world-loading {
@@ -79,6 +85,9 @@
   gap: 10px;
   text-align: center;
   pointer-events: none;
+}
+.immersive-world.calm-visitor .enter-vr-hero {
+  bottom: 132px;
 }
 .immersive-world .enter-vr-hero > * { pointer-events: auto; }
 .immersive-world .enter-vr-hero .eyebrow { color: var(--sg-cyan); letter-spacing: 0.18em; }
@@ -101,34 +110,49 @@
   backdrop-filter: blur(22px);
 }
 .immersive-world.calm-visitor .scene-location {
-  max-width: 380px;
+  max-width: 340px;
+  background: transparent;
+}
+.immersive-world.calm-visitor .scene-location h1 {
+  font-size: 36px;
 }
 .immersive-world.calm-visitor .explore-hint {
-  opacity: 0.7;
+  opacity: 0.55;
 }
 .immersive-world .snowglo-approach {
   position: absolute;
   left: 42px;
   bottom: 210px;
-  width: min(360px, calc(100% - 84px));
+  width: min(420px, calc(100% - 84px));
   z-index: 11;
-  padding: 18px 20px;
-  border-radius: 16px;
-  background: rgba(11, 13, 20, 0.78);
-  border: 1px solid rgba(34, 211, 238, 0.28);
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: rgba(11, 13, 20, 0.86);
+  border: 1px solid rgba(34, 211, 238, 0.34);
   box-shadow: var(--sg-glow-cyan);
   backdrop-filter: blur(18px);
 }
+.immersive-world .snowglo-approach .eyebrow {
+  color: var(--sg-cyan);
+  letter-spacing: 0.2em;
+  font-size: 12px;
+}
 .immersive-world .snowglo-approach h2 {
-  margin: 8px 0 10px;
-  font: 28px/1.15 Georgia, serif;
+  margin: 10px 0 12px;
+  font: 34px/1.12 Georgia, serif;
   color: var(--sg-text);
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.28);
 }
 .immersive-world .snowglo-approach p {
   margin: 0;
-  color: var(--sg-text-muted);
-  font-size: 14px;
-  line-height: 1.55;
+  color: #cbd5e1;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.immersive-world .snowglo-approach .location-actions button {
+  height: 44px;
+  font-size: 16px;
+  margin-top: 6px;
 }
 
 /* Keep proximity Talk/Evolution affordance readable in VR */
@@ -136,4 +160,35 @@
   opacity: 1;
   pointer-events: auto;
   visibility: visible;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18%;
+  width: min(640px, calc(100% - 64px));
+  padding: 28px 32px;
+}
+.immersive-world.in-vr .snowglo-approach h2 {
+  font-size: 44px;
+}
+.immersive-world.in-vr .snowglo-approach p {
+  font-size: 22px;
+  color: #e2e8f0;
+}
+.immersive-world.in-vr .snowglo-approach .eyebrow {
+  font-size: 15px;
+}
+.immersive-world.in-vr .snowglo-approach .location-actions button {
+  height: 52px;
+  font-size: 20px;
+}
+.snowglo-talk .snowglo-milestones p {
+  font-size: 17px;
+  line-height: 1.5;
+  color: #e2e8f0;
+  margin: 0 0 14px;
+}
+.snowglo-talk .snowglo-milestones strong {
+  display: block;
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 4px;
 }

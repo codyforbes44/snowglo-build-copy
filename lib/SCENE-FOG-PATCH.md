@@ -14,4 +14,6 @@ Do **not** import `placePublicNpcStubs` / `placeEvolutionWallStub` from `world.t
 
 `buildEnvironment` → `setTime` used to paint fog `#cbdcdd` (coastal leftover). `snowgloStubs.reapplyFog()` runs after environment build and after each `setTime` so void color + near/far win.
 
+Physical Sky + lights are restyled in `environment.js` `setTime`: shared-life key `day` is void night (sun below horizon, cyan moonlight / violet ground fill), `sunset` is lantern hour, `blue` is deep blue. Do not restore Tidehaven noon. Environment-map bake (`lightingSky` uniforms) stays in sync with the visible Sky.
+
 Keep `enterVR` and `createWorld` export unchanged.

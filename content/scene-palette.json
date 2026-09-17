@@ -11,6 +11,8 @@
   "accentViolet": "0xa78bfa",
   "emissiveIntensity": 0.6,
   "identity": "Tidehaven island — restyle in place, do not replace spine",
+  "skyIdentity": "void-night",
+  "skyNote": "environment.js setTime restyles physical Sky + hemisphere/sun/water. Shared-life key day = void night (sun below horizon), sunset = lantern hour, blue = deep blue. Do not restore Tidehaven noon.",
   "spine": [
     "app/page.tsx",
     "world.tsx",
