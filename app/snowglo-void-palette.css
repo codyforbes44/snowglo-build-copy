@@ -130,3 +130,10 @@
   font-size: 14px;
   line-height: 1.55;
 }
+
+/* Keep proximity Talk/Evolution affordance readable in VR */
+.immersive-world.in-vr .snowglo-approach.hud {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
