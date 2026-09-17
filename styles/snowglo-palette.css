@@ -1,0 +1,25 @@
+/* Snowglo palette tokens — void + cyan/violet (Orchestra/Grok roster look)
+   Drop into Sites shell when clone lands. No publish. */
+
+:root {
+  --sg-void: #05060a;
+  --sg-void-elevated: #0b0d14;
+  --sg-cyan: #22d3ee;
+  --sg-cyan-dim: #0891b2;
+  --sg-violet: #a78bfa;
+  --sg-violet-dim: #7c3aed;
+  --sg-fog: rgba(34, 211, 238, 0.08);
+  --sg-text: #e2e8f0;
+  --sg-text-muted: #94a3b8;
+  --sg-mark-size: 48px;
+  --sg-glow-cyan: 0 0 24px rgba(34, 211, 238, 0.45);
+  --sg-glow-violet: 0 0 24px rgba(167, 139, 250, 0.45);
+}
+
+/* Three.js / scene.js constant mirrors (document for Developer) */
+/*
+  SCENE_BG: 0x05060a
+  ACCENT_A: 0x22d3ee
+  ACCENT_B: 0xa78bfa
+  FOG: color 0x05060a density low — calm Tidehaven night
+*/

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "project": "snowglo",
+  "lockedBy": "Orchestra",
+  "lockedAt": "2026-09-16T19:51:00-05:00",
+  "note": "Provisional finals for WebXR ↔ Quest parity. Adopt in snowglo-build-copy PR; do not invent diverging IDs.",
+  "spawn": {
+    "calmVisitor": "house"
+  },
+  "evolutionWall": {
+    "landmarkId": "evolution-wall",
+    "placeId": "shore"
+  },
+  "adminDoor": {
+    "landmarkId": "admin-door",
+    "placeId": "admin-ops",
+    "soleOwnerEmail": "codyforbes@gmail.com"
+  },
+  "npcIdPrefix": "npc-",
+  "npcIds": {
+    "orchestra": "npc-orchestra",
+    "3bi": "npc-3bi",
+    "sixvox": "npc-sixvox",
+    "trade-desk": "npc-trade-desk",
+    "l1-markets": "npc-l1-markets",
+    "lovable": "npc-lovable",
+    "developer": "npc-developer",
+    "horizon": "npc-horizon",
+    "twilio": "npc-twilio",
+    "elevenlabs": "npc-elevenlabs",
+    "appointments": "npc-appointments",
+    "finance": "npc-finance",
+    "health": "npc-health",
+    "zephel": "npc-zephel",
+    "ai-studio": "npc-ai-studio",
+    "github": "npc-github",
+    "zapier": "npc-zapier",
+    "supabase": "npc-supabase",
+    "google-cloud": "npc-google-cloud",
+    "stripe": "npc-stripe",
+    "vercel": "npc-vercel",
+    "sentry": "npc-sentry",
+    "meta": "npc-meta"
+  },
+  "metaHold": true,
+  "sourceResidents": "/home/box/agent-data/team-sync/snowglo/PUBLIC-RESIDENTS-v1.json"
+}
