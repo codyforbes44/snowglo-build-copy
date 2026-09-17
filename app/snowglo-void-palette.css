@@ -27,6 +27,7 @@
 
 /* Tidehaven immersive restyle — void presence, keep island spine */
 .immersive-world {
+  /* Shell leftover #50737a is gone from globals.css; keep void if later rules regress. */
   background: var(--sg-void) !important;
   color: var(--sg-text) !important;
 }

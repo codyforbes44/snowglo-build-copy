@@ -21,5 +21,5 @@
   SCENE_BG: 0x05060a
   ACCENT_A: 0x22d3ee
   ACCENT_B: 0xa78bfa
-  FOG: color 0x05060a density low — calm Tidehaven night
+  FOG: linear THREE.Fog 28/380 color 0x05060a — fogDensity unused (see scene-palette.json)
 */

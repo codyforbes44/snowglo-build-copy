@@ -10,8 +10,8 @@ Locked IDs only: `content/shared-world-keys.json`.
 
 ## Wire (keep `lib/scene.js` + `enterVR`)
 1. Calm spawn → `house` via `getCalmSpawnTarget()`; `CALM_VISITOR_HUD` (Enter VR primary)
-2. `placePublicNpcStubs(scene, THREE)` + `approachPromptFor` / `formatTalkCard`
-3. `placeEvolutionWallStub(scene, THREE)` at shore — human milestones only
+2. `placePublicNpcStubs` + `approachPromptFor` / `formatTalkCard` — already called **once** from `wireWebxrStubs` (do not call again from `world.tsx`)
+3. `placeEvolutionWallStub` at shore — already called **once** from `wireWebxrStubs`
 4. `/admin` → `assertSoleOwner('…')` for `codyforbes@gmail.com` only; `scrubVisitorNav`
 5. Comfort defaults: teleport + snap turn
 

@@ -1,20 +1,17 @@
-# Surgical fog restyle (do not rewrite scene.js)
+# Void fog restyle (applied — do not re-place stubs)
 
-Near `scene.fog=new T.Fog(...)` replace with:
+`createWorld` already calls `wireWebxrStubs(scene, T)` which:
 
-```
-import { applySceneVoidFog, ACCENT_CYAN } from './scene-palette';
-...
-applySceneVoidFog(scene, T);
-```
+1. Applies linear void fog via `applySceneVoidFog` (`THREE.Fog` near 28 / far 380, color `0x05060a`).
+2. Places public roster NPCs **once**.
+3. Places the Evolution wall **once**.
 
-After remote residents created, optionally:
+Do **not** import `placePublicNpcStubs` / `placeEvolutionWallStub` from `world.tsx` or a second site in `scene.js` — that duplicates marks.
 
-```
-import { placePublicNpcStubs } from './public-roster-npcs';
-import { placeEvolutionWallStub } from './evolution-wall';
-placePublicNpcStubs(scene, T);
-placeEvolutionWallStub(scene, T);
-```
+## Why `fogDensity` is unused
+
+`content/scene-palette.json` keeps `fogDensity: 0.012` as a catalog leftover. Runtime does **not** use `THREE.FogExp2`. Exponential density at 0.012 would haze shore circular marks and Talk proximity. Linear Fog 28/380 keeps the walkable island readable and fades the horizon into void.
+
+`buildEnvironment` → `setTime` used to paint fog `#cbdcdd` (coastal leftover). `snowgloStubs.reapplyFog()` runs after environment build and after each `setTime` so void color + near/far win.
 
 Keep `enterVR` and `createWorld` export unchanged.
