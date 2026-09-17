@@ -1,11 +1,11 @@
 import {worldDb} from '@/db/world';
-import {getChatGPTUser} from '@/app/chatgpt-auth';
+import {getSiteUser} from '@/app/site-auth';
 import {AccessError,memberSelect,registerMember} from './membership';
 import {can,type Member} from './access-policy';
 import {createRoom,ROOM_ID,RoomError,type Room,defaultSocial,preferenceSchema,type SocialPreferences,releaseObjects,reapRoom} from './shared-room';
 import type {Creation} from './world-data';
 
-export async function roomMember(){const user=await getChatGPTUser();if(!user)throw new AccessError('Sign in to join the live room.',401);const member=await worldDb().prepare(memberSelect+' WHERE m.id=?').bind(user.userId).first<Member>()||await registerMember(user);if(!can(member,'resident'))throw new AccessError('An active Resident membership is needed to join the live room.',403);return member;}
+export async function roomMember(){const user=await getSiteUser();if(!user)throw new AccessError('Sign in to join the live room.',401);const member=await worldDb().prepare(memberSelect+' WHERE m.id=?').bind(user.userId).first<Member>()||await registerMember(user);if(!can(member,'resident'))throw new AccessError('An active Resident membership is needed to join the live room.',403);return member;}
 export async function readRoom(){let row=await worldDb().prepare('SELECT state,revision FROM shared_rooms WHERE id=?').bind(ROOM_ID).first<{state:string;revision:number}>();if(!row){await worldDb().prepare('INSERT INTO shared_rooms(id,state,revision,updated_at) VALUES (?,?,0,?) ON CONFLICT(id) DO NOTHING').bind(ROOM_ID,JSON.stringify(createRoom()),Date.now()).run();row=await worldDb().prepare('SELECT state,revision FROM shared_rooms WHERE id=?').bind(ROOM_ID).first<{state:string;revision:number}>();}if(!row)throw new Error('Room unavailable');return {room:JSON.parse(row.state) as Room,revision:row.revision};}
 export async function socialPreferences(id:string){const row=await worldDb().prepare('SELECT preferences FROM social_preferences WHERE user_id=?').bind(id).first<{preferences:string}>();try{return row?preferenceSchema.parse(JSON.parse(row.preferences)):defaultSocial();}catch{return defaultSocial();}}
 export async function roomCreations(){return (await worldDb().prepare('SELECT id,plot,name,creator,kind,created_at AS createdAt FROM creations').all<Creation>()).results;}

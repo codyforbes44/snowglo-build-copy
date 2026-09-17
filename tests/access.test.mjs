@@ -16,7 +16,7 @@ class Statement{
 }
 let beforeBatch=null;
 const db={prepare:sql=>new Statement(sql),async batch(statements){if(beforeBatch)beforeBatch(statements);sqlite.exec('BEGIN');try{const results=[];for(const statement of statements)results.push(await statement.execute());sqlite.exec('COMMIT');return results;}catch(e){sqlite.exec('ROLLBACK');throw e;}}};
-globalThis.__accessTestEnv={DB:db,SNOWGLO_OWNER_EMAIL:'owner@example.test'};
+globalThis.__accessTestEnv={DB:db,SNOWGLO_OWNER_EMAIL:'owner@example.test',GOOGLE_CLIENT_ID:'test-client.apps.googleusercontent.com',GOOGLE_CLIENT_SECRET:'test-google-secret',GOOGLE_SESSION_SECRET:'test-session-secret-at-least-32-chars'};
 globalThis.__accessTestHeaders=new Headers();
 registerHooks({
  resolve(specifier,context,next){
@@ -33,6 +33,7 @@ registerHooks({
  }
 });
 const membership=await import('../lib/membership.ts'),policy=await import('../lib/access-policy.ts'),admin=await import('../app/api/admin/route.ts'),account=await import('../app/api/account/route.ts'),resident=await import('../app/api/resident/route.ts'),creations=await import('../app/api/creations/route.ts');
+const googleAuth=await import('../app/google-auth.ts');
 const {defaultResident}=await import('../lib/resident-data.ts');
 function identity(id,email=id+'@example.test'){
  globalThis.__accessTestHeaders=id?new Headers({'oai-authenticated-user-id':id,'oai-authenticated-user-email':email}):new Headers();
@@ -116,5 +117,25 @@ assert.equal((await json(migrated)).resident.name,'Browser Resident');assert(mig
 identity('new-member');assert.equal((await json(await resident.GET(req('/api/resident',undefined,{cookie:'snowglo_resident='+guestToken})))).resident.name,'Test Resident');
 identity(null);assert.equal((await json(await creations.GET())).creations.length,1,'Public exploration remains available');
 for(const role of ['viewer','resident','builder','admin','owner'])for(const status of ['pending','suspended'])for(const action of ['resident','create','admin'])assert.equal(policy.can({...owner,role,status},action),false);
+
+identity(null);
+const googleToken=await googleAuth.issueGoogleSessionCookie(googleAuth.userFromGoogleClaims({sub:'999001',email:'visitor-google@example.test',email_verified:true,name:'Google Visitor'}));
+globalThis.__accessTestHeaders=new Headers({cookie:`${googleAuth.GOOGLE_SESSION_COOKIE}=${googleToken}`});
+const googleMember=await membership.currentMember();
+assert.equal(googleMember.id,'google:999001');
+assert.equal(googleMember.email,'visitor-google@example.test');
+assert.equal(googleMember.name,'Google Visitor');
+assert.equal(googleMember.role,'resident');
+assert.equal((await json(await account.GET())).provider,'google');
+identity('builder');
+assert.notEqual((await json(await resident.GET(req('/api/resident')))).resident?.name,'Google Visitor','Google and ChatGPT identities stay isolated');
+
+const googleAdminToken=await googleAuth.issueGoogleSessionCookie(googleAuth.userFromGoogleClaims({sub:'999002',email:'codyforbes@gmail.com',email_verified:true,name:'Cody'}));
+globalThis.__accessTestHeaders=new Headers({cookie:`${googleAuth.GOOGLE_SESSION_COOKIE}=${googleAdminToken}`});
+const googleAdmin=await membership.currentMember();
+assert.equal(googleAdmin.id,'google:999002');
+assert.equal(googleAdmin.role,'admin','Sole-admin Google email is elevated when site_owner is already bound');
+await json(await admin.GET(req('/api/admin')));
+
 sqlite.close();
-console.log('Passed: anonymous denial; owner bootstrap and protection; role boundaries; CSRF; user data isolation; attributed creation; suspension and approval; stale revision and concurrent revocation; audit integrity; guest resident migration; public exploration.');
+console.log('Passed: anonymous denial; owner bootstrap and protection; role boundaries; CSRF; user data isolation; attributed creation; suspension and approval; stale revision and concurrent revocation; audit integrity; guest resident migration; public exploration; Google OIDC identity.');

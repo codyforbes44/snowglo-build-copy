@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import {requireChatGPTUser} from '@/app/chatgpt-auth';
+import {requireSiteUser} from '@/app/site-auth';
 import {registerMember} from '@/lib/membership';
 import {can} from '@/lib/access-policy';
 import {isSoleOwner, SOLE_OWNER_EMAIL} from '@/lib/admin-sole-owner';
@@ -8,7 +8,7 @@ import '../../membership.css';
 export const dynamic='force-dynamic';
 export const metadata:Metadata={title:'Community admin | Xspaces',robots:{index:false,follow:false}};
 export default async function AdminPage(){
- const user=await requireChatGPTUser('/admin');
+ const user=await requireSiteUser('/admin');
  if(!isSoleOwner(user.email)){
   return <main className="membership-page"><section className="membership-empty"><h1>Admin access is limited to the sole owner.</h1><p>Only {SOLE_OWNER_EMAIL} can open admin ops. Visitors never see ops chrome on the island.</p><a href="/">Return to the island</a></section></main>;
  }
