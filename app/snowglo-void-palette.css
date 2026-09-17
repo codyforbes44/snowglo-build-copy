@@ -1,0 +1,95 @@
+/* Snowglo palette tokens — void + cyan/violet (Orchestra/Grok roster look)
+   Drop into Sites shell when clone lands. No publish. */
+
+:root {
+  --sg-void: #05060a;
+  --sg-void-elevated: #0b0d14;
+  --sg-cyan: #22d3ee;
+  --sg-cyan-dim: #0891b2;
+  --sg-violet: #a78bfa;
+  --sg-violet-dim: #7c3aed;
+  --sg-fog: rgba(34, 211, 238, 0.08);
+  --sg-text: #e2e8f0;
+  --sg-text-muted: #94a3b8;
+  --sg-mark-size: 48px;
+  --sg-glow-cyan: 0 0 24px rgba(34, 211, 238, 0.45);
+  --sg-glow-violet: 0 0 24px rgba(167, 139, 250, 0.45);
+}
+
+/* Three.js / scene.js constant mirrors (document for Developer) */
+/*
+  SCENE_BG: 0x05060a
+  ACCENT_A: 0x22d3ee
+  ACCENT_B: 0xa78bfa
+  FOG: color 0x05060a density low — calm Tidehaven night
+*/
+
+
+/* Tidehaven immersive restyle — void presence, keep island spine */
+.immersive-world {
+  background: var(--sg-void) !important;
+  color: var(--sg-text) !important;
+}
+.immersive-world .scene-shade {
+  background: linear-gradient(180deg, rgba(5,6,10,0.72) 0%, transparent 28%, transparent 55%, rgba(5,6,10,0.78) 100%) !important;
+}
+.immersive-world .world-nav {
+  background: rgba(11,13,20,0.82) !important;
+  border-color: rgba(34,211,238,0.18) !important;
+}
+.immersive-world .world-nav .create-button {
+  background: rgba(34,211,238,0.16) !important;
+  color: var(--sg-cyan) !important;
+}
+.immersive-world .world-dock {
+  background: rgba(11,13,20,0.88) !important;
+  border-color: rgba(167,139,250,0.22) !important;
+}
+.immersive-world .world-dock .vr-button {
+  background: linear-gradient(135deg, rgba(34,211,238,0.95), rgba(167,139,250,0.9)) !important;
+  color: #05060a !important;
+  border: 0 !important;
+  font-weight: 600 !important;
+  box-shadow: var(--sg-glow-cyan) !important;
+  order: -1;
+  margin-right: 8px !important;
+}
+.immersive-world.calm-visitor .world-nav .create-button,
+.immersive-world.calm-visitor .resident-nav,
+.immersive-world.calm-visitor .resident-callout,
+.immersive-world.calm-visitor .held-object {
+  display: none !important;
+}
+.immersive-world .world-loading {
+  background-color: var(--sg-void) !important;
+}
+.immersive-world .world-loading:before {
+  background: linear-gradient(90deg, rgba(5,6,10,0.92), rgba(5,6,10,0.35)) !important;
+}
+.immersive-world .enter-vr-hero {
+  position: absolute;
+  left: 50%;
+  bottom: 118px;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  pointer-events: none;
+}
+.immersive-world .enter-vr-hero > * { pointer-events: auto; }
+.immersive-world .enter-vr-hero .eyebrow { color: var(--sg-cyan); letter-spacing: 0.18em; }
+.immersive-world .enter-vr-hero h2 {
+  margin: 0;
+  font: 28px/1.15 Georgia, serif;
+  color: var(--sg-text);
+  text-shadow: 0 0 24px rgba(34,211,238,0.35);
+}
+.immersive-world .enter-vr-hero p {
+  margin: 0;
+  max-width: 320px;
+  color: var(--sg-text-muted);
+  font-size: 14px;
+}

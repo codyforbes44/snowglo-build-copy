@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 @import "../vendor/shadcn-tailwind-4.13.0.css";
 @import "./resident.css";
+@import "./snowglo-void-palette.css";
+@import "../content/palette-tokens.css";
 
 @utility scrollbar-thin {
   scrollbar-width: thin;

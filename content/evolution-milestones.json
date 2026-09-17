@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "landmarkId": "evolution-wall",
+  "placeId": "shore",
+  "title": "How we grew",
+  "subtitle": "Quiet milestones — not logs.",
+  "visitorFacing": true,
+  "entries": [
+    {
+      "id": "evo-2026-09-15-roster",
+      "date": "2026-09-15",
+      "milestone": "The doors opened to a public circle",
+      "skills": ["Welcome", "Clear roles"],
+      "changed": "Guests meet residents by name and purpose — private work stays off the floor."
+    },
+    {
+      "id": "evo-2026-09-16-presence",
+      "date": "2026-09-16",
+      "milestone": "Presence over panels",
+      "skills": ["Calm space", "Comfort-first VR"],
+      "changed": "The world leads with stillness and conversation, not a control board."
+    },
+    {
+      "id": "evo-2026-09-16-keys",
+      "date": "2026-09-16",
+      "milestone": "One world, two doorways",
+      "skills": ["WebXR ↔ Quest parity"],
+      "changed": "Browser and headset share the same places, people, and story."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "bg": "0x05060a",
+  "fogColor": "0x05060a",
+  "fogDensity": 0.012,
+  "accentCyan": "0x22d3ee",
+  "accentViolet": "0xa78bfa",
+  "emissiveIntensity": 0.6,
+  "identity": "Tidehaven island \u2014 restyle in place, do not replace spine",
+  "spine": [
+    "app/page.tsx",
+    "world.tsx",
+    "lib/scene.js",
+    "enterVR"
+  ]
+}
