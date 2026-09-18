@@ -1,0 +1,257 @@
+/* Quest-first hit targets — 44–48 CSS px on 2D chrome, calm void cyan/violet.
+   Visual chrome stays compact; tap/click/controller areas grow. No new deps. */
+:root {
+  --sg-touch: 48px;
+  --sg-touch-min: 44px;
+}
+
+.immersive-world .brand {
+  min-height: var(--sg-touch);
+  padding: 4px 8px 4px 2px;
+}
+.immersive-world .world-nav {
+  padding: 6px;
+  gap: 4px;
+}
+.immersive-world .world-nav button {
+  height: var(--sg-touch);
+  min-height: var(--sg-touch);
+  padding: 0 16px;
+}
+.immersive-world .header-tools {
+  gap: 8px;
+}
+.immersive-world .header-tools button,
+.immersive-world .header-tools .world-account-button {
+  width: var(--sg-touch);
+  height: var(--sg-touch);
+  min-width: var(--sg-touch);
+  min-height: var(--sg-touch);
+}
+.immersive-world .header-tools .world-account-button:not(:only-child),
+.immersive-world .header-tools a.world-account-button {
+  width: auto;
+  min-width: var(--sg-touch);
+  padding: 0 14px;
+}
+.immersive-world.calm-visitor .world-account-button {
+  width: var(--sg-touch);
+  min-width: var(--sg-touch);
+  height: var(--sg-touch);
+  min-height: var(--sg-touch);
+  padding: 0;
+}
+.immersive-world .location-actions button {
+  height: var(--sg-touch);
+  min-height: var(--sg-touch);
+  padding: 0 18px;
+}
+.immersive-world .explore-hint {
+  gap: 6px;
+  padding: 6px 8px;
+}
+.immersive-world .explore-hint button,
+.immersive-world .explore-hint .comfort-shortcut {
+  min-width: var(--sg-touch-min);
+  min-height: var(--sg-touch-min);
+  width: auto;
+  height: var(--sg-touch-min);
+  padding: 0 10px;
+  margin-left: 0;
+}
+.immersive-world .explore-hint button[aria-label="Dismiss movement hint"] {
+  width: var(--sg-touch-min);
+  padding: 0;
+}
+.immersive-world .world-dock {
+  padding: 8px;
+  gap: 4px;
+}
+.immersive-world .world-dock button {
+  min-width: var(--sg-touch);
+  min-height: var(--sg-touch);
+  height: var(--sg-touch);
+}
+.immersive-world .world-dock .vr-button {
+  min-width: var(--sg-touch);
+  padding: 0 16px;
+  font-size: 15px;
+}
+.immersive-world .mini-compass {
+  min-width: var(--sg-touch);
+  min-height: 72px;
+  padding: 8px 10px;
+  border-radius: 16px;
+}
+.immersive-world .mini-compass svg {
+  width: 22px;
+  height: 22px;
+}
+.immersive-world .restore-ui {
+  height: var(--sg-touch) !important;
+  min-height: var(--sg-touch);
+  padding: 0 16px;
+}
+.immersive-world .toast button {
+  width: var(--sg-touch-min);
+  height: var(--sg-touch-min);
+  min-width: var(--sg-touch-min);
+  min-height: var(--sg-touch-min);
+}
+.immersive-world .enter-vr-hero .vr-button {
+  min-height: 52px;
+  min-width: 168px;
+  padding: 0 24px;
+  font-size: 17px;
+}
+.immersive-world .enter-vr-guide {
+  min-height: var(--sg-touch);
+  padding: 8px 12px;
+}
+.immersive-world .snowglo-approach .location-actions button {
+  height: var(--sg-touch);
+  min-height: var(--sg-touch);
+  min-width: 96px;
+  padding: 0 20px;
+}
+.immersive-world.in-vr .snowglo-approach .location-actions button {
+  height: 56px;
+  min-height: 56px;
+  font-size: 20px;
+}
+.immersive-world .object-interaction > div > button {
+  width: var(--sg-touch);
+  height: var(--sg-touch);
+  min-width: var(--sg-touch);
+  min-height: var(--sg-touch);
+  margin: -4px -4px -4px 0;
+}
+.immersive-world .object-interaction .object-action,
+.immersive-world .object-interaction .object-secondary,
+.immersive-world .teleport-action button,
+.immersive-world .held-object {
+  min-height: var(--sg-touch);
+}
+.immersive-world .community-dock button {
+  min-height: var(--sg-touch);
+  padding: 0 16px;
+}
+
+.explorer-tabs {
+  height: var(--sg-touch) !important;
+  min-height: var(--sg-touch);
+}
+.explorer-tabs button,
+.wide-button,
+.save-place {
+  min-height: var(--sg-touch) !important;
+  height: var(--sg-touch) !important;
+}
+.destination > div {
+  min-height: var(--sg-touch);
+}
+.community-item {
+  min-height: var(--sg-touch);
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.island-map .map-point,
+.island-map .map-landmark {
+  width: 32px;
+  height: 32px;
+  box-sizing: content-box;
+  border-width: 2px;
+}
+.island-map .map-point::before,
+.island-map .map-landmark::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+}
+.island-map .map-landmark {
+  width: 34px;
+  height: 34px;
+}
+
+[data-slot="dialog-close"],
+[data-slot="sheet-close"],
+.explorer-sheet > button.absolute,
+.creation-sheet > button.absolute,
+.settings-sheet > button.absolute,
+.life-sheet > button.absolute,
+.people-sheet > button.absolute,
+.help-dialog > button[data-slot="dialog-close"] {
+  width: var(--sg-touch);
+  height: var(--sg-touch);
+  min-width: var(--sg-touch);
+  min-height: var(--sg-touch);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.life-tabs button,
+.life-actions button,
+.life-field input,
+.life-field [data-slot="select-trigger"] {
+  min-height: var(--sg-touch);
+}
+.community-dock button,
+.people-content > button,
+.people-actions button,
+.resident-actions button {
+  min-height: var(--sg-touch-min);
+}
+.resident-actions button {
+  min-height: var(--sg-touch);
+  padding: 8px 12px;
+}
+
+@media (max-width: 760px) {
+  .immersive-world .header-tools button,
+  .immersive-world.calm-visitor .world-account-button {
+    width: var(--sg-touch);
+    height: var(--sg-touch);
+    min-width: var(--sg-touch);
+    min-height: var(--sg-touch);
+  }
+  .immersive-world .world-nav button {
+    height: var(--sg-touch);
+    min-height: var(--sg-touch);
+  }
+  .immersive-world .world-dock button {
+    min-width: var(--sg-touch-min);
+    width: var(--sg-touch-min);
+    height: var(--sg-touch);
+    min-height: var(--sg-touch);
+  }
+  .immersive-world .world-dock .vr-button {
+    width: auto;
+    min-width: var(--sg-touch);
+    padding: 0 12px;
+  }
+  .immersive-world .location-actions button {
+    height: var(--sg-touch);
+    min-height: var(--sg-touch);
+  }
+}
+
+@media (max-width: 380px) {
+  .immersive-world .world-dock {
+    padding: 6px;
+    gap: 2px;
+  }
+  .immersive-world .world-dock button {
+    min-width: var(--sg-touch-min);
+    width: var(--sg-touch-min);
+    height: var(--sg-touch-min);
+    min-height: var(--sg-touch-min);
+  }
+  .immersive-world .world-dock .vr-button {
+    width: auto;
+    min-width: var(--sg-touch-min);
+    padding: 0 10px;
+  }
+}

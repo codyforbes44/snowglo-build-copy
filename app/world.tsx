@@ -29,6 +29,7 @@ import {scrubVisitorNav} from '@/lib/admin-sole-owner';
 import {probeImmersiveVr,readWebXrSurface} from '@/lib/webxr-capability';
 import EnterVrHero from './enter-vr-hero';
 import './snowglo-void-palette.css';
+import './quest-touch.css';
 
 type Pose={x:number;z:number;yaw:number;mode:string};
 

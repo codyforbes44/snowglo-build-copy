@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./quest-touch.css";
 
 const siteUrl = "https://snowglo-build-copy.codyforbes.chatgpt.site";
 const title = "Xspaces | Agent worlds";
