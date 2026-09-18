@@ -14,8 +14,8 @@
   gap: 4px;
 }
 .immersive-world .world-nav button {
-  height: var(--sg-touch);
-  min-height: var(--sg-touch);
+  height: var(--sg-touch) !important;
+  min-height: var(--sg-touch) !important;
   padding: 0 16px;
 }
 .immersive-world .header-tools {
@@ -23,10 +23,10 @@
 }
 .immersive-world .header-tools button,
 .immersive-world .header-tools .world-account-button {
-  width: var(--sg-touch);
-  height: var(--sg-touch);
-  min-width: var(--sg-touch);
-  min-height: var(--sg-touch);
+  width: var(--sg-touch) !important;
+  height: var(--sg-touch) !important;
+  min-width: var(--sg-touch) !important;
+  min-height: var(--sg-touch) !important;
 }
 .immersive-world .header-tools .world-account-button:not(:only-child),
 .immersive-world .header-tools a.world-account-button {
@@ -42,8 +42,8 @@
   padding: 0;
 }
 .immersive-world .location-actions button {
-  height: var(--sg-touch);
-  min-height: var(--sg-touch);
+  height: var(--sg-touch) !important;
+  min-height: var(--sg-touch) !important;
   padding: 0 18px;
 }
 .immersive-world .explore-hint {
@@ -68,9 +68,9 @@
   gap: 4px;
 }
 .immersive-world .world-dock button {
-  min-width: var(--sg-touch);
-  min-height: var(--sg-touch);
-  height: var(--sg-touch);
+  min-width: var(--sg-touch) !important;
+  min-height: var(--sg-touch) !important;
+  height: var(--sg-touch) !important;
 }
 .immersive-world .world-dock .vr-button {
   min-width: var(--sg-touch);
@@ -99,7 +99,7 @@
   min-height: var(--sg-touch-min);
 }
 .immersive-world .enter-vr-hero .vr-button {
-  min-height: 52px;
+  min-height: 52px !important;
   min-width: 168px;
   padding: 0 24px;
   font-size: 17px;
@@ -137,39 +137,51 @@
   padding: 0 16px;
 }
 
+.explorer-sheet .explorer-tabs,
 .explorer-tabs {
   height: var(--sg-touch) !important;
-  min-height: var(--sg-touch);
+  min-height: var(--sg-touch) !important;
 }
+.explorer-sheet .explorer-tabs button,
 .explorer-tabs button,
+.explorer-sheet .wide-button,
+.creation-sheet .wide-button,
+.settings-sheet .wide-button,
 .wide-button,
 .save-place {
   min-height: var(--sg-touch) !important;
   height: var(--sg-touch) !important;
 }
-.destination > div {
+.destination > div,
+.community-item {
   min-height: var(--sg-touch);
 }
 .community-item {
-  min-height: var(--sg-touch);
   padding-top: 14px;
   padding-bottom: 14px;
 }
 .island-map .map-point,
-.island-map .map-landmark {
+.island-map .map-landmark,
+.explorer-sheet .island-map .map-point,
+.explorer-sheet .island-map .map-landmark {
   width: 32px;
   height: 32px;
+  min-width: 32px;
+  min-height: 32px;
   box-sizing: content-box;
   border-width: 2px;
 }
 .island-map .map-point::before,
-.island-map .map-landmark::before {
+.island-map .map-landmark::before,
+.explorer-sheet .island-map .map-point::before,
+.explorer-sheet .island-map .map-landmark::before {
   content: "";
   position: absolute;
   inset: -8px;
   border-radius: 50%;
 }
-.island-map .map-landmark {
+.island-map .map-landmark,
+.explorer-sheet .island-map .map-landmark {
   width: 34px;
   height: 34px;
 }
@@ -190,6 +202,20 @@
   align-items: center;
   justify-content: center;
   border-radius: 12px;
+}
+.help-dialog [data-slot="dialog-close"],
+.help-dialog button:not([data-slot="dialog-close"]) {
+  min-height: var(--sg-touch);
+}
+.help-dialog [data-slot="dialog-close"] {
+  width: var(--sg-touch) !important;
+  height: var(--sg-touch) !important;
+}
+.help-dialog > button:not([data-slot="dialog-close"]),
+.snowglo-talk .location-actions button {
+  min-height: var(--sg-touch) !important;
+  height: auto !important;
+  padding: 12px 18px;
 }
 
 .life-tabs button,
