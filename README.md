@@ -1,3 +1,7 @@
+# Tidehaven · Snowglo World (recovery)
+
+This branch restores the original Tidehaven Commons / Snowglo World coast experience from `8c21d556324a3488a80be3b442912d4375de6f3d`. **Do not merge to `main` and do not publish to the Build Copy Xspaces Site.** Create a new ChatGPT Site and attach this branch. Steps: [`docs/TIDEHAVEN-RECOVERY.md`](docs/TIDEHAVEN-RECOVERY.md).
+
 # vinext-starter
 
 A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.

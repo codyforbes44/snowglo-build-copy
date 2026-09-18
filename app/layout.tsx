@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = "https://snowglo-build-copy.codyforbes.chatgpt.site";
-const title = "Snowglo Build Copy | A world to make your own";
+// New ChatGPT Site origin — not Build Copy / Xspaces.
+// Replace with the hostname Sites assigns after the new directory is created.
+const siteUrl = "https://tidehaven-commons.codyforbes.chatgpt.site";
+const title = "Tidehaven | Snowglo World";
 const description =
-  "Step into Tidehaven, Snowglo’s coastal community world. Explore the beach house, customize your resident, and create new places on the island.";
+  "Step into Tidehaven, Snowglo’s coastal community world. Explore the Commons, the beach house, customize your resident, and create new places on the island.";
 const socialImage = {
   url: `${siteUrl}/social/snowglo-world-v1.jpg`,
   width: 1200,
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Snowglo",
+    siteName: "Tidehaven",
     title,
     description,
     url: siteUrl,
