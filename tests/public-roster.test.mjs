@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {approachPromptFor, formatTalkCard} from '../lib/approach-prompt.js';
+import {approachPromptFor, formatTalkCard, approachPromptKey, createApproachDismissals} from '../lib/approach-prompt.js';
 import {listPublicNpcs, npcPresencePlan, NPC_PRESENCE_CLUSTERS, nearestNpcPrompt, isOpsOnlyNpc} from '../lib/public-roster-npcs.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -39,6 +39,9 @@ assert(talk.actions.some((a) => a.id === 'wave' && a.label === 'Wave'));
 assert(talk.actions.some((a) => a.id === 'continue'));
 assert.equal(approach.hints.touch.includes('Tap'), true);
 assert.equal(approach.hints.xr.includes('trigger') || approach.hints.xr.includes('Trigger'), true);
+assert(approach.hints.touch.includes('X'), 'touch hint mentions the close control');
+assert(approach.hints.desktop.toLowerCase().includes('esc'), 'desktop hint mentions Escape');
+assert(approach.hints.xr.toLowerCase().includes('close'), 'VR hint mentions Close');
 
 const live = listPublicNpcs();
 assert.equal(live.some((n) => n.residentKey === 'meta'), false);
@@ -90,4 +93,25 @@ assert.equal(nearestNpcPrompt(fakeMarks, {x: opsDeveloper.x, z: opsDeveloper.z},
 const missingGreeting = formatTalkCard({npcId: 'npc-developer', displayName: 'Developer', shortRole: 'Builds'});
 assert.equal(missingGreeting.body, 'Hi, I am Developer.');
 
-console.log('Passed public roster exclusions, Talk/Wave copy, and greeting cards.');
+const horizonPrompt = {kind: 'npc-talk', npcId: keys.npcIds.horizon, prompt: {headline: 'Horizon'}};
+assert.equal(approachPromptKey(horizonPrompt), `npc-talk:${keys.npcIds.horizon}`);
+const dismissals = createApproachDismissals();
+assert.equal(dismissals.visible(horizonPrompt, [horizonPrompt])?.npcId, keys.npcIds.horizon);
+dismissals.dismiss(horizonPrompt);
+assert.equal(dismissals.visible(horizonPrompt, [horizonPrompt]), null, 'Close snoozes while still in range');
+assert.equal(dismissals.visible(horizonPrompt, [horizonPrompt]), null, 'repeat proximity ticks stay dismissed');
+const afterLeave = dismissals.visible(horizonPrompt, []);
+assert.equal(afterLeave?.npcId, keys.npcIds.horizon, 'walking away clears the snooze so a new approach can reopen');
+dismissals.dismiss(horizonPrompt);
+dismissals.reveal(horizonPrompt);
+assert.equal(dismissals.visible(horizonPrompt, [horizonPrompt])?.npcId, keys.npcIds.horizon, 'pointing at the agent again reopens Talk/Wave');
+
+const worldSrc = readFileSync(root + 'app/world.tsx', 'utf8');
+assert(worldSrc.includes('approach-dismiss'), 'HUD card has a visible close control');
+assert(worldSrc.includes('dismissNearby'), 'HUD close calls the shared dismiss path');
+assert(worldSrc.includes('dismissApproach'), 'engine dismiss is wired for Escape and the X');
+const sceneSrc = readFileSync(root + 'lib/scene.js', 'utf8');
+assert(sceneSrc.includes("closeAction:'npc-dismiss'"), 'Quest menu exposes a close hit target');
+assert(sceneSrc.includes("['npc-wave','Wave'],['npc-dismiss','Close']"), 'Wave and Close stay on the VR card with Talk as primary');
+
+console.log('Passed public roster exclusions, Talk/Wave copy, greeting cards, and Nearby dismiss snooze.');
