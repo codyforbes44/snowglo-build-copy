@@ -230,7 +230,7 @@
   bottom: max(118px, calc(env(safe-area-inset-bottom) + 104px));
   width: min(380px, calc(100% - 48px));
   z-index: 13;
-  padding: 20px 22px;
+  padding: 22px 22px 20px;
   border-radius: 18px;
   background: rgba(11, 13, 20, 0.86);
   border: 1px solid rgba(34, 211, 238, 0.34);
@@ -238,10 +238,36 @@
   backdrop-filter: blur(18px);
   text-align: center;
 }
+.immersive-world .snowglo-approach .approach-dismiss {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  background: rgba(30, 27, 75, 0.92);
+  color: #e2e8f0;
+  box-shadow: 0 0 0 1px rgba(5, 6, 10, 0.4);
+  z-index: 2;
+}
+.immersive-world .snowglo-approach .approach-dismiss:hover,
+.immersive-world .snowglo-approach .approach-dismiss:focus-visible {
+  background: rgba(49, 46, 129, 0.95);
+  color: #fff;
+}
 .immersive-world .snowglo-approach .eyebrow {
   color: var(--sg-cyan);
   letter-spacing: 0.2em;
   font-size: 12px;
+  padding: 0 52px;
 }
 .immersive-world .snowglo-approach h2 {
   margin: 10px 0 12px;
@@ -294,6 +320,23 @@
 .immersive-world.in-vr .snowglo-approach .location-actions button {
   height: 52px;
   font-size: 20px;
+}
+.immersive-world.in-vr .snowglo-approach .approach-dismiss {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  top: 12px;
+  right: 12px;
+  border-radius: 16px;
+}
+@media (pointer: coarse) {
+  .immersive-world .snowglo-approach .approach-dismiss {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    min-height: 52px;
+  }
 }
 .snowglo-talk .snowglo-milestones p {
   font-size: 17px;
