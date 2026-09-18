@@ -64,6 +64,7 @@
       "shortRole": "Builds and hardens product code.",
       "accent": "cyan",
       "hold": false,
+      "opsOnly": true,
       "greeting": "Hi, I am Developer."
     },
     {
