@@ -4,3 +4,9 @@ License: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
 License declaration: https://github.com/met4citizen/TalkingHead#credits
 The model has been optimized for Snowglo; appearance, hair, garment, material, and animation controls have been added.
 Reference image: supplied by the site owner as an AI-created avatar reference.
+
+Phase 5 base bodies (resident-masculine.glb, resident-athletic.glb): deterministic,
+scripted deformations of resident.glb above — same file, same CC0 1.0 license.
+Baked by scripts/bake-avatar-bases.py (no new art assets, no third-party models).
+Skeleton, bone names, skinning, UVs and node hierarchy are unchanged; only body
+proportions differ. Metrics: 83,686 triangles per base, identical to the source.
