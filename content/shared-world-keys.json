@@ -13,8 +13,7 @@
   },
   "adminDoor": {
     "landmarkId": "admin-door",
-    "placeId": "admin-ops",
-    "soleOwnerEmail": "codyforbes@gmail.com"
+    "placeId": "admin-ops"
   },
   "npcIdPrefix": "npc-",
   "npcIds": {
