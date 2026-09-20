@@ -36,6 +36,13 @@
       "when": 1789590712986,
       "tag": "0004_tense_ikaris",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1789898579050,
+      "tag": "0005_founder_pass",
+      "breakpoints": true
     }
   ]
 }

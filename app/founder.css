@@ -1,0 +1,28 @@
+/* Founder Pass (Phase 4b) — sales + terms pages */
+.founder-page{max-width:640px;margin:0 auto;padding:64px 24px 96px;color:#e9f2ec;font-family:Georgia,serif}
+.founder-eyebrow{font-size:12px;letter-spacing:3px;color:#9fbeb1;text-transform:uppercase;margin:0 0 8px}
+.founder-page h1{font-size:44px;font-weight:400;margin:0 0 12px}
+.founder-price{font-size:28px;color:#f4d35e;margin:0 0 16px}
+.founder-price span{font-size:15px;color:#9fbeb1}
+.founder-lede{font-size:17px;line-height:1.6;color:#c9dcd2}
+.founder-benefits{list-style:none;padding:0;margin:28px 0;display:grid;gap:14px}
+.founder-benefits li{background:#17343ad9;border:1px solid #d4ead637;border-radius:13px;padding:14px 16px;font-size:15px;line-height:1.5}
+.founder-benefits strong{color:#f4d35e}
+.founder-status{margin:28px 0;padding:18px;background:#10262b;border:1px solid #d4ead637;border-radius:13px}
+.founder-status p{margin:8px 0}
+.founder-closed{color:#e8a13c}
+.founder-cta{display:inline-block;margin-top:8px;padding:13px 26px;border-radius:10px;background:linear-gradient(135deg,#e9c46a,#f4d35e);color:#1c2b26;font-weight:700;text-decoration:none}
+.founder-terms{font-size:14px;color:#9fbeb1}
+.founder-terms a{color:#d4e8d6}
+.founder-terms-page{max-width:680px;margin:0 auto;padding:64px 24px 96px;color:#e9f2ec;font-family:Georgia,serif;line-height:1.65}
+.founder-terms-page h1{font-size:36px;font-weight:400}
+.founder-terms-page h2{font-size:20px;margin-top:36px;color:#f4d35e}
+.founder-terms-page .draft{font-size:13px;color:#e8a13c;border:1px solid #e8a13c66;background:#e8a13c14;border-radius:8px;padding:10px 14px}
+.founder-terms-page a{color:#d4e8d6}
+/* terms-founder-pass page classes */
+.tos-page{max-width:680px;margin:0 auto;padding:64px 24px 96px;color:#e9f2ec;font-family:Georgia,serif;line-height:1.65}
+.tos-page h1{font-size:36px;font-weight:400}
+.tos-page h2{font-size:20px;margin-top:36px;color:#f4d35e}
+.tos-page section{margin-top:8px}
+.tos-status{font-size:13px;color:#e8a13c;border:1px solid #e8a13c66;background:#e8a13c14;border-radius:8px;padding:10px 14px}
+.tos-page a{color:#d4e8d6}
