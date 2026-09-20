@@ -16,7 +16,7 @@ class Statement{
 }
 let beforeBatch=null;
 const db={prepare:sql=>new Statement(sql),async batch(statements){if(beforeBatch)beforeBatch(statements);sqlite.exec('BEGIN');try{const results=[];for(const statement of statements)results.push(await statement.execute());sqlite.exec('COMMIT');return results;}catch(e){sqlite.exec('ROLLBACK');throw e;}}};
-globalThis.__accessTestEnv={DB:db,SNOWGLO_OWNER_EMAIL:'owner@example.test'};
+globalThis.__accessTestEnv={DB:db,SNOWGLO_OWNER_EMAIL:'owner@example.test',GOOGLE_SESSION_SECRET:'test-session-secret-at-least-32-chars'};
 globalThis.__accessTestHeaders=new Headers();
 registerHooks({
  resolve(specifier,context,next){
@@ -33,21 +33,26 @@ registerHooks({
   return next(url,context);
  }
 });
+const googleAuth=await import('../app/google-auth.ts');
 const membership=await import('../lib/membership.ts'),policy=await import('../lib/access-policy.ts'),admin=await import('../app/api/admin/route.ts'),account=await import('../app/api/account/route.ts'),resident=await import('../app/api/resident/route.ts'),creations=await import('../app/api/creations/route.ts');
 const {defaultResident}=await import('../lib/resident-data.ts');
-function identity(id,email=id+'@example.test'){
- globalThis.__accessTestHeaders=id?new Headers({'oai-authenticated-user-id':id,'oai-authenticated-user-email':email}):new Headers();
+async function identity(id,email){
+ if(!id){globalThis.__accessTestHeaders=new Headers();return;}
+ const sub=id.startsWith('google:')?id.slice('google:'.length):id;
+ email=email||sub+'@example.test';
+ const token=await googleAuth.issueGoogleSessionCookie(googleAuth.userFromGoogleClaims({sub,email,email_verified:true,name:email}));
+ globalThis.__accessTestHeaders=new Headers({cookie:`${googleAuth.GOOGLE_SESSION_COOKIE}=${token}`});
 }
 function req(path,body,extra={}){return new Request('https://snowglo.test'+path,{method:body===undefined?'GET':path==='/api/admin'?'PATCH':path==='/api/resident'?'PUT':'POST',headers:{origin:'https://snowglo.test','content-type':'application/json',...extra},body:body===undefined?undefined:JSON.stringify(body)});}
 async function json(response,status=200){assert.equal(response.status,status,await response.clone().text());return response.json();}
-async function member(id,email){identity(id,email);return membership.currentMember();}
+async function member(id,email){await identity(id,email);return membership.currentMember();}
 const change=(target,role,status='active')=>({action:'member',id:target.id,role,status,revision:target.revision});
 
 
 const life=await import('../app/api/life/route.ts'),service=await import('../lib/room-service.ts'),model=await import('../lib/shared-room.ts'),logic=await import('../lib/world-life.ts');
 const alice=await member('alice'),bob=await member('bob');
-const send=async(m,body,status=200)=>{identity(m?.id||null);return json(await life.POST(req('/api/life',body)),status);};
-const get=async(m)=>{identity(m?.id||null);return json(await life.GET());};
+const send=async(m,body,status=200)=>{await identity(m?.id||null);return json(await life.POST(req('/api/life',body)),status);};
+const get=async(m)=>{await identity(m?.id||null);return json(await life.GET());};
 const command=(op,revision,extra={})=>({op,revision,commandId:crypto.randomUUID(),...extra});
 await send(null,{op:'personal'},401);
 let a=await get(alice);assert.equal(a.personal.revision,0);assert.equal((await get(null)).personal,null);
@@ -62,6 +67,6 @@ const carol=await member('carol'),dave=await member('dave'),eve=await member('ev
 for(const m of [carol,dave]){a=await send(m,command('rsvp',revision,{id:event.id,going:true}));revision=a.world.revision;}await send(eve,command('rsvp',revision,{id:event.id,going:true}),409);assert.equal((await get(null)).world.gatherings[0].count,4);assert(!('guests' in (await get(null)).world.gatherings[0]),'Public gathering does not expose guest IDs');
 // Concurrent edits use the durable life revision, independent of heartbeat revisions.
 const shared=(await service.readRoom()).room;const results=await Promise.allSettled([carol,dave].map(m=>service.changeRoom(m,(room,now)=>logic.changeLife(room,m,command('furnish',revision,{furniture:{...f,id:crypto.randomUUID(),spot:'1',name:'New seat'}}),now))));assert.equal(results.filter(r=>r.status==='fulfilled').length,1);
-identity(alice.id);const bad=await life.POST(req('/api/life',{op:'personal'},{origin:'https://elsewhere.test'}));assert.equal(bad.status,403);
+await identity(alice.id);const bad=await life.POST(req('/api/life',{op:'personal'},{origin:'https://elsewhere.test'}));assert.equal(bad.status,403);
 sqlite.prepare("UPDATE members SET status='suspended',revision=revision+1 WHERE id=?").run(eve.id);await send(eve,command('furnish',revision,{furniture:{...f,id:crypto.randomUUID(),spot:'2'}}),403);
 console.log('Passed private wardrobe/favorites persistence, stale writes, active membership, ownership, explicit builder grants, idempotency, occupied seating protection, host lighting, public sync, RSVP capacity, cancellation permissions, concurrent furnishing claims, and origin checks. Real SQLite, simulated D1 and identity.');
