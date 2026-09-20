@@ -16,7 +16,7 @@ class Statement{
 }
 let beforeBatch=null;
 const db={prepare:sql=>new Statement(sql),async batch(statements){if(beforeBatch)beforeBatch(statements);sqlite.exec('BEGIN');try{const results=[];for(const statement of statements)results.push(await statement.execute());sqlite.exec('COMMIT');return results;}catch(e){sqlite.exec('ROLLBACK');throw e;}}};
-globalThis.__accessTestEnv={DB:db,SNOWGLO_OWNER_EMAIL:'owner@example.test'};
+globalThis.__accessTestEnv={DB:db,SNOWGLO_OWNER_EMAIL:'owner@example.test',GOOGLE_SESSION_SECRET:'test-session-secret-at-least-32-chars'};
 globalThis.__accessTestHeaders=new Headers();
 registerHooks({
  resolve(specifier,context,next){
@@ -33,24 +33,29 @@ registerHooks({
   return next(url,context);
  }
 });
+const googleAuth=await import('../app/google-auth.ts');
 const membership=await import('../lib/membership.ts'),policy=await import('../lib/access-policy.ts'),admin=await import('../app/api/admin/route.ts'),account=await import('../app/api/account/route.ts'),resident=await import('../app/api/resident/route.ts'),creations=await import('../app/api/creations/route.ts');
 const {defaultResident}=await import('../lib/resident-data.ts');
-function identity(id,email=id+'@example.test'){
- globalThis.__accessTestHeaders=id?new Headers({'oai-authenticated-user-id':id,'oai-authenticated-user-email':email}):new Headers();
+async function identity(id,email){
+ if(!id){globalThis.__accessTestHeaders=new Headers();return;}
+ const sub=id.startsWith('google:')?id.slice('google:'.length):id;
+ email=email||sub+'@example.test';
+ const token=await googleAuth.issueGoogleSessionCookie(googleAuth.userFromGoogleClaims({sub,email,email_verified:true,name:email}));
+ globalThis.__accessTestHeaders=new Headers({cookie:`${googleAuth.GOOGLE_SESSION_COOKIE}=${token}`});
 }
 function req(path,body,extra={}){return new Request('https://snowglo.test'+path,{method:body===undefined?'GET':path==='/api/admin'?'PATCH':path==='/api/resident'?'PUT':'POST',headers:{origin:'https://snowglo.test','content-type':'application/json',...extra},body:body===undefined?undefined:JSON.stringify(body)});}
 async function json(response,status=200){assert.equal(response.status,status,await response.clone().text());return response.json();}
-async function member(id,email){identity(id,email);return membership.currentMember();}
+async function member(id,email){await identity(id,email);return membership.currentMember();}
 const change=(target,role,status='active')=>({action:'member',id:target.id,role,status,revision:target.revision});
 
 const api=await import('../app/api/room/route.ts'),voiceApi=await import('../app/api/room/voice/route.ts'),model=await import('../lib/shared-room.ts'),service=await import('../lib/room-service.ts');
 const residents=[];for(let i=0;i<9;i++)residents.push(await member('pilot-'+i));
-const sessions=residents.map(()=>crypto.randomUUID()),post=(i,data)=>{identity(residents[i].id);return api.POST(req('/api/room',{session:sessions[i],...data}));};
-identity(null);await json(await api.GET(),401);
+const sessions=residents.map(()=>crypto.randomUUID()),post=async(i,data)=>{await identity(residents[i].id);return api.POST(req('/api/room',{session:sessions[i],...data}));};
+await identity(null);await json(await api.GET(),401);
 let snap;for(let i=0;i<8;i++){snap=await json(await post(i,{op:'join',appearance:{...defaultResident,name:'Resident '+i}}));assert.equal(snap.members.length,i+1);assert.equal(snap.me.muted,false);assert.equal(snap.members.find(p=>p.id===snap.me.id).voice,false);}
 await json(await post(8,{op:'join',appearance:defaultResident}),409);
 assert.equal(new Set(snap.members.map(p=>p.peerSession)).size,8);assert(snap.members.every(p=>!('session'in p)),'Other residents never receive resume tokens');
-identity(residents[0].id);await json(await api.POST(req('/api/room',{op:'join',session:crypto.randomUUID(),appearance:defaultResident})),409);
+await identity(residents[0].id);await json(await api.POST(req('/api/room',{op:'join',session:crypto.randomUUID(),appearance:defaultResident})),409);
 // Eight simultaneous claims reach the same persisted room through independent CAS loops.
 const seat='commons-bench-0',seats=model.seatsFor();
 const commands=residents.slice(0,8).map(()=>crypto.randomUUID());
@@ -80,8 +85,8 @@ await json(await post(0,{op:'host',action:'admit',target:residents[1].id}));awai
 // A room host cannot mute or remove the site owner, including through mute-all.
 await service.changeRoom(residents[0],room=>{room.members[residents[1].id].role='owner';model.moderate(room,residents[0],{action:'mute-all',value:true},Date.now());assert.equal(room.members[residents[1].id].muted,false);assert.throws(()=>model.moderate(room,residents[0],{action:'remove',target:residents[1].id},Date.now()),/own host access/);});
 // Membership revocation removes presence on the next room mutation and denies voice credentials.
-sqlite.prepare("UPDATE members SET status='suspended', revision=revision+1 WHERE id=?").run(residents[4].id);await json(await post(0,{op:'heartbeat',sequence:500,pose:pose(0,1)}));assert.equal((await service.readRoom()).room.members[residents[4].id],undefined);identity(residents[4].id);await json(await voiceApi.POST(req('/api/room/voice',{session:sessions[4]})),403);
-identity(residents[0].id);const direct=await json(await voiceApi.POST(req('/api/room/voice',{session:sessions[0]})));assert.equal(direct.relay,false);assert(direct.iceServers[0].urls.includes('stun:'));
+sqlite.prepare("UPDATE members SET status='suspended', revision=revision+1 WHERE id=?").run(residents[4].id);await json(await post(0,{op:'heartbeat',sequence:500,pose:pose(0,1)}));assert.equal((await service.readRoom()).room.members[residents[4].id],undefined);await identity(residents[4].id);await json(await voiceApi.POST(req('/api/room/voice',{session:sessions[4]})),403);
+await identity(residents[0].id);const direct=await json(await voiceApi.POST(req('/api/room/voice',{session:sessions[0]})));assert.equal(direct.relay,false);assert(direct.iceServers[0].urls.includes('stun:'));
 // Cross-origin mutation and forged sessions fail even for signed-in residents.
-await json(await api.POST(req('/api/room',{op:'leave',session:sessions[0]},{origin:'https://evil.test'})),403);identity(residents[1].id);await json(await api.POST(req('/api/room',{op:'leave',session:sessions[0]})),410);
+await json(await api.POST(req('/api/room',{op:'leave',session:sessions[0]},{origin:'https://evil.test'})),403);await identity(residents[1].id);await json(await api.POST(req('/api/room',{op:'leave',session:sessions[0]})),410);
 console.log('Passed eight-resident capacity; simultaneous seat and cup claims; command replay; seat recovery; object authority; expiry cleanup; persistent block/mute/space; reciprocal block signaling; signal acknowledgements; host and membership controls; CSRF; session isolation; direct voice configuration.');sqlite.close();

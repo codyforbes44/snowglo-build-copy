@@ -1,4 +1,3 @@
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 export type ChatGPTUser = {
@@ -8,12 +7,6 @@ export type ChatGPTUser = {
   fullName: string | null;
 };
 
-const USER_ID_HEADER = "oai-authenticated-user-id";
-const USER_EMAIL_HEADER = "oai-authenticated-user-email";
-const USER_FULL_NAME_HEADER = "oai-authenticated-user-full-name";
-const USER_FULL_NAME_ENCODING_HEADER =
-  "oai-authenticated-user-full-name-encoding";
-const PERCENT_ENCODED_UTF8 = "percent-encoded-utf-8";
 const SIGN_IN_PATH = "/signin-with-chatgpt";
 const SIGN_OUT_PATH = "/signout-with-chatgpt";
 const CALLBACK_PATH = "/callback";
@@ -22,24 +15,29 @@ const GOOGLE_CALLBACK_PATH = "/auth/google/callback";
 const SITE_SIGN_OUT_PATH = "/auth/signout";
 
 export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
-  const requestHeaders = await headers();
-  const userId = requestHeaders.get(USER_ID_HEADER);
-  const email = requestHeaders.get(USER_EMAIL_HEADER);
-  if (!userId || !email) return null;
-
-  const encodedFullName = requestHeaders.get(USER_FULL_NAME_HEADER);
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get(USER_FULL_NAME_ENCODING_HEADER) === PERCENT_ENCODED_UTF8
-      ? safeDecodeURIComponent(encodedFullName)
-      : null;
-
-  return {
-    userId,
-    displayName: fullName ?? email,
-    email,
-    fullName,
-  };
+  // ASSUMPTION (2026-09-20): The ChatGPT Sites platform provides no
+  // cryptographically verifiable provenance for the
+  // `oai-authenticated-user-*` headers — no signature, shared secret,
+  // token, or documented edge allowlist exists anywhere in this repo's
+  // platform material (README.md, docs/google-auth.md,
+  // docs/access-control.md, .openai/hosting.json, or the vendored
+  // build/sites-vite-plugin.ts, which only mirrors the platform's local
+  // strip-and-reinject behavior for localhost). They are therefore treated
+  // as untrusted client input and are NEVER read for identity: anyone able
+  // to reach the Worker could forge them with curl and impersonate any
+  // user, including the site owner/admin. Identity comes only from verified
+  // session flows (the Google OAuth HMAC-signed session cookie in
+  // app/google-auth.ts). The dispatch-owned Sign in with ChatGPT routes
+  // (/signin-with-chatgpt, /signout-with-chatgpt, /callback) are not
+  // implemented here and are left untouched; the raw headers are simply
+  // never trusted downstream. There is no editable Worker fetch entry in
+  // this repo (the entry is `vinext/server/fetch-handler`, generated at
+  // build time), so this function — the single choke point through which
+  // every identity consumer (getSiteUser, requireSiteUser,
+  // requireChatGPTUser, lib/membership.ts, lib/room-service.ts) derives
+  // ChatGPT identity — is the earliest point where the trust decision can
+  // be enforced.
+  return null;
 }
 
 export async function requireChatGPTUser(
@@ -85,12 +83,4 @@ function isReservedAuthPath(pathname: string): boolean {
     pathname === GOOGLE_CALLBACK_PATH ||
     pathname === SITE_SIGN_OUT_PATH
   );
-}
-
-function safeDecodeURIComponent(value: string): string | null {
-  try {
-    return decodeURIComponent(value);
-  } catch {
-    return null;
-  }
 }

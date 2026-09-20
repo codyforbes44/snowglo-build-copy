@@ -37,6 +37,8 @@ for(const [height,build]of [[150,0],[172,50],[195,100]]){
 const state={body:null,action:null,pose:null,interaction:null,errors:[]};
 const engine=createWorld({clientWidth:1280,clientHeight:720,appendChild(){}},{preferences:{reducedMotion:false},onInteractionError:v=>state.errors.push(v),onBodyStatus:v=>state.body=v,onBodyAction:v=>state.action=v,onPose:v=>state.pose=v,onInteraction:v=>state.interaction=v});
 await Promise.resolve();await Promise.resolve();let time=100,frame;const step=(n=1)=>{for(let i=0;i<n;i++)renderer.loop(time+=1000/60,frame);};step(12);
+await new Promise(r=>setTimeout(r,0)); // let the deferred first-frame body load settle
+step(2); // run frames with the loaded body so visibility/first-person apply
 assert.equal(state.body,'ready');assert(avatar.root.visible);assert.equal(avatar.motionState.firstPerson,true);
 const visitorId=avatar.root.id,position=renderer.camera.getWorldPosition(new Three.Vector3());
 await engine.setResident({...defaultResident,height:181});step(12);assert.equal(avatar.root.id,visitorId,'Customization reuses the same embodied resident');assert(avatar.motionState.firstPerson);assert.equal(renderer.camera.getWorldPosition(new Three.Vector3()).x,position.x);

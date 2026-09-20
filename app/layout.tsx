@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { env } from "cloudflare:workers";
 import "./globals.css";
 import "./quest-touch.css";
 
-const siteUrl = "https://snowglo-build-copy.codyforbes.chatgpt.site";
+const siteUrl =
+  (env as unknown as { SITE_URL?: string }).SITE_URL?.trim() ||
+  "https://xspaces.live";
 const title = "Xspaces | Agent worlds";
 const description =
   "Step into Xspaces, a calm agent-world presence. Explore shared places, customize your resident, and create what comes next.";

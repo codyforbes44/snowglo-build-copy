@@ -22,7 +22,7 @@ ChatGPT SIWC remains first. If both a ChatGPT identity header and a Google sessi
    - User type: External (or Internal if the project is Workspace-only)
    - App name: Xspaces
    - Support email: `codyforbes@gmail.com`
-   - Authorized domains: `chatgpt.site` (and `localhost` is allowed automatically for loopback)
+   - Authorized domains: `xspaces.live` (and `localhost` is allowed automatically for loopback)
    - Scopes: `openid`, `email`, `profile` (non-sensitive)
 3. **APIs & Services → Credentials → Create credentials → OAuth client ID**
    - Application type: **Web application**
@@ -33,7 +33,7 @@ ChatGPT SIWC remains first. If both a ChatGPT identity header and a Google sessi
 ```
 http://localhost:5173
 http://127.0.0.1:5173
-https://snowglo-build-copy.codyforbes.chatgpt.site
+https://xspaces.live
 ```
 
 If local preview uses another port (`5174`, `4173`, `8787`), add that origin too.
@@ -43,7 +43,7 @@ If local preview uses another port (`5174`, `4173`, `8787`), add that origin too
 ```
 http://localhost:5173/auth/google/callback
 http://127.0.0.1:5173/auth/google/callback
-https://snowglo-build-copy.codyforbes.chatgpt.site/auth/google/callback
+https://xspaces.live/auth/google/callback
 ```
 
 Match `GOOGLE_REDIRECT_URI` exactly. Do **not** register `/callback` — that path is owned by Sites dispatch for ChatGPT SIWC.
@@ -61,12 +61,12 @@ Configure these as **server-only Sites runtime secrets**, preserving `SNOWGLO_OW
 
 Local preview: copy `.env.example` to `.env` or `.dev.vars` (both are gitignored). `vite.config.ts` forwards those values into the Worker `vars` binding. Wrangler/Miniflare also load `.dev.vars`.
 
-Production Site: set the same keys in the Sites runtime secret configuration for `snowglo-build-copy.codyforbes.chatgpt.site`. Use the production redirect URI. Do not publish from this change — Cody approves production publish.
+Production Site: set the same keys in the Sites runtime secret configuration for `xspaces.live`. Use the production redirect URI. Do not publish from this change — Cody approves production publish.
 
 Example production redirect URI:
 
 ```
-https://snowglo-build-copy.codyforbes.chatgpt.site/auth/google/callback
+https://xspaces.live/auth/google/callback
 ```
 
 Example local redirect URI:

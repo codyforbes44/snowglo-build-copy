@@ -66,9 +66,11 @@ globalThis.__accessTestHeaders=new Headers({
  'oai-authenticated-user-email':'chatgpt@example.test',
  cookie:`${google.GOOGLE_SESSION_COOKIE}=${cookie}`,
 });
-const chatgptWins=await site.getSiteUser();
-assert.equal(chatgptWins?.provider,'chatgpt');
-assert.equal(chatgptWins?.userId,'chatgpt-user');
+// The oai-authenticated-user-* headers are untrusted client input and never
+// confer identity, even when present: the verified Google session wins.
+const verifiedWins=await site.getSiteUser();
+assert.equal(verifiedWins?.provider,'google');
+assert.equal(verifiedWins?.userId,'google:118234');
 
 const tampered=cookie.slice(0,-2)+'aa';
 globalThis.__accessTestHeaders=new Headers({cookie:`${google.GOOGLE_SESSION_COOKIE}=${tampered}`});
