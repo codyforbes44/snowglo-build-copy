@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const ERRORS: Record<string, string> = {
   google_unconfigured:
-    "Google sign-in isn’t available on this Site yet. ChatGPT sign-in still works.",
+    "Google sign-in isn’t available on this Site yet. Please check back soon.",
   google_denied: "Google sign-in was cancelled. You can try again, or keep exploring.",
   google_state: "That Google sign-in link expired. Please start again.",
   google_failed: "Google sign-in could not complete. Please try again in a moment.",
@@ -50,7 +50,7 @@ export default async function SignInPage({
         <div className="membership-heading">
           <h1>Make yourself at home.</h1>
           <p>
-            Sign in with ChatGPT or Google to join the community and save your resident
+            Sign in with Google to join the community and save your resident
             across devices.
           </p>
         </div>

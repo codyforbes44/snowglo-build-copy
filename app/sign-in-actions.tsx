@@ -1,5 +1,5 @@
 'use client';
-import { LogIn, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 function encodeReturn(returnTo: string) {
@@ -40,13 +40,10 @@ export default function SignInActions({
 }) {
   return (
     <div className="account-sign-in-stack">
-      <Button asChild className="account-sign-in">
-        <a href={`/signin-with-chatgpt?return_to=${encodeReturn(returnTo)}`} target="_top">
-          <LogIn />
-          Sign in with ChatGPT
-          <ArrowUpRight />
-        </a>
-      </Button>
+      {/* Sign in with ChatGPT is hidden: app/chatgpt-auth.ts no longer trusts
+          the unverifiable `oai-authenticated-user-*` headers (impersonation
+          risk), so the ChatGPT button currently leads nowhere. Re-enable once
+          a verified ChatGPT session flow exists. */}
       <Button asChild variant="outline" className="account-sign-in account-sign-in-google">
         <a href={`/auth/google?return_to=${encodeReturn(returnTo)}`} target="_top">
           <GoogleMark />
