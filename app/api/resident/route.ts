@@ -1,5 +1,5 @@
 import {worldDb} from '@/db/world';
-import {residentSchema} from '@/lib/resident-data';
+import {residentSchema,usesFounderCosmetics} from '@/lib/resident-data';
 import {currentMember,requireCapability,apiError,privateHeaders,checkMutation,readJson,AccessError} from '@/lib/membership';
 import {can} from '@/lib/access-policy';
 const cookieName='snowglo_resident';
@@ -23,6 +23,10 @@ export async function GET(request:Request){
 export async function PUT(request:Request){
  try{checkMutation(request);const member=await requireCapability('resident'),valid=residentSchema.safeParse(await readJson(request));
   if(!valid.success)throw new AccessError('Please enter a name of 2–32 characters and check your appearance settings.',400);
+  // Founder-Pass exclusives are enforced server-side: client-side hiding is
+  // not enforcement, anyone can POST. The free tier keeps everything it has
+  // today — this gate only blocks the founder-exclusive surfaces.
+  if(usesFounderCosmetics(valid.data)&&!can(member,'founder'))throw new AccessError('That look is exclusive to Founder Pass holders.',403);
   const updatedAt=new Date().toISOString();
   await worldDb().prepare('INSERT INTO residents(owner_key,appearance,updated_at) VALUES (?,?,?) ON CONFLICT(owner_key) DO UPDATE SET appearance=excluded.appearance,updated_at=excluded.updated_at').bind(await key('user:'+member.id),JSON.stringify(valid.data),updatedAt).run();
   return Response.json({resident:valid.data,scope:'account',updatedAt},{headers:privateHeaders});

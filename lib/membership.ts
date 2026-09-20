@@ -1,11 +1,11 @@
 import {worldDb} from '@/db/world';
 import {type ChatGPTUser} from '@/app/chatgpt-auth';
 import {getSiteUser} from '@/app/site-auth';
-import {can,accessMessage,type Member} from './access-policy';
+import {can,accessMessage,type Capability,type Member} from './access-policy';
 import {ownerBootstrapEmail} from './admin-owner';
 export const privateHeaders={'Cache-Control':'private, no-store','Vary':'Cookie, oai-authenticated-user-id'};
 export class AccessError extends Error{constructor(message:string,public status=403){super(message);}}
-export const memberSelect=`SELECT m.id,m.email,m.name,CASE WHEN o.user_id IS NOT NULL THEN 'owner' ELSE m.role END AS role,CASE WHEN o.user_id IS NOT NULL THEN 'active' ELSE m.status END AS status,m.joined_at AS joinedAt,m.last_seen AS lastSeen,m.revision FROM members m LEFT JOIN site_owner o ON o.user_id=m.id`;
+export const memberSelect=`SELECT m.id,m.email,m.name,CASE WHEN o.user_id IS NOT NULL THEN 'owner' ELSE m.role END AS role,CASE WHEN o.user_id IS NOT NULL THEN 'active' ELSE m.status END AS status,m.joined_at AS joinedAt,m.last_seen AS lastSeen,m.revision,m.founder_pass AS founderPass,m.founder_pass_at AS founderPassAt FROM members m LEFT JOIN site_owner o ON o.user_id=m.id`;
 export async function currentMember():Promise<Member|null>{
  const user=await getSiteUser();
  return user?registerMember(user):null;
@@ -29,7 +29,7 @@ export async function registerMember(user:ChatGPTUser):Promise<Member>{
  if(!member)throw new Error('Membership unavailable');
  return member;
 }
-export async function requireCapability(action:'resident'|'create'|'admin'){
+export async function requireCapability(action:Capability){
  const member=await currentMember();
  if(!can(member,action))throw new AccessError(accessMessage(member,action),member?403:401);
  return member!;
