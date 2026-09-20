@@ -45,7 +45,7 @@ export default function EnterVrHero({
       ):(
         <p className="enter-vr-hint">{copy.hint}</p>
       )}
-      <p className="enter-vr-presence">Walk toward a glowing agent to Talk or Wave — no sign-in needed.</p>
+      <p className="enter-vr-presence">Explore the island — no sign-in needed.</p>
       <button type="button" className="enter-vr-guide" onClick={onGuide}>How to explore</button>
     </div>
   );
