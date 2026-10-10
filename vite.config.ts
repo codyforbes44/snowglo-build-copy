@@ -43,6 +43,13 @@ const workerSecretKeys = [
   "GOOGLE_CLIENT_SECRET",
   "GOOGLE_REDIRECT_URI",
   "GOOGLE_SESSION_SECRET",
+  "XAI_API_KEY",
+  "BFL_API_KEY",
+  "HOTAPI_KEY",
+  "FAL_KEY",
+  "ZERNIO_API_KEY",
+  "COMFY_API_KEY",
+  "FIRECRAWL_API_KEY",
 ] as const;
 
 const workerVars = Object.fromEntries(

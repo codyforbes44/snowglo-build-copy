@@ -73,6 +73,16 @@ html:has(.membership-page),body:has(.membership-page){background:#05060a;color:#
 .admin-tabs [data-slot=tabs-trigger]{flex:0 1 auto;min-height:48px;padding:10px 20px;color:#adc8c0;font-size:15px;gap:9px;border-radius:8px 8px 0 0;}
 .admin-tabs [data-slot=tabs-trigger][data-state=active]{background:#c6e0d216;color:#f1f5ed;box-shadow:none;border-bottom:2px solid #c4e0ca;}
 .admin-tabs [data-slot=tabs-content]{min-width:0;}
+.press-fields{display:grid;gap:8px;max-width:640px;}
+.press-fields label,.press-accounts legend{color:#d5ebe4;font-size:14px;}
+.press-fields textarea{min-height:120px;border:1px solid #ffffff2a;border-radius:8px;background:transparent;color:#f1f5ed;padding:12px;font:16px/1.45 inherit;}
+.press-accounts{border:1px solid #ffffff22;border-radius:12px;padding:12px 14px;margin-top:16px;display:grid;gap:8px;}
+.press-accounts label{display:flex;gap:8px;align-items:center;color:#d5ebe4;}
+.press-card-actions,.press-confirm{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center;}
+.press-confirm{border:1px solid #c4e0ca55;border-radius:12px;padding:12px;}
+.press-providers{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;}
+.press-providers span{border:1px solid #22d3ee33;border-radius:999px;padding:4px 10px;color:#b9ceca;font-size:13px;}
+.press-card-frame{display:block;width:min(100%,720px);margin-top:16px;border-radius:12px;border:1px solid #22d3ee33;}
 .directory-toolbar{display:flex;gap:20px;justify-content:space-between;align-items:center;}
 .admin-search{position:relative;flex:1;max-width:480px;}
 .admin-search>svg{position:absolute;left:14px;top:14px;width:18px;height:18px;color:#a2c0b7;}
